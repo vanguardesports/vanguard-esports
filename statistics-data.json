@@ -1,0 +1,94 @@
+
+{
+  "updated": "2026-11-30",
+  "rosters": {
+    "Main": {
+      "name": "Vanguard Main",
+      "players": [],
+      "status": "Статистика пока не опубликована"
+    },
+    "Academy": {
+      "name": "Vanguard Academy",
+      "players": [
+        "l1nex",
+        "rodyaipoteka",
+        "QweeZ",
+        "LunariX",
+        "ShArikS"
+      ],
+      "status": "Активный состав"
+    },
+    "Junior": {
+      "name": "Vanguard Junior",
+      "players": [
+        "Katanafire24",
+        "Sirovim",
+        "AyPik",
+        "Marcelinex00",
+        "dark3n"
+      ],
+      "status": "Статистика пока не опубликована"
+    },
+    "United": {
+      "name": "Vanguard United",
+      "players": [],
+      "status": "Статистика пока не опубликована"
+    }
+  },
+  "matches": [
+    {
+      "id": "nlk-academy-fgs-ancient",
+      "date": "2026-11-26",
+      "roster": "Academy",
+      "tournament": "NLK League",
+      "opponent": "FGS Academy",
+      "seriesResult": "2:0",
+      "map": "Ancient",
+      "mapScore": "13:1",
+      "status": "completed",
+      "players": [
+        {
+          "nickname": "l1nex",
+          "kills": 9,
+          "deaths": 3,
+          "assists": 6,
+          "headshotPercent": 56,
+          "adr": 66
+        },
+        {
+          "nickname": "rodyaipoteka",
+          "kills": 18,
+          "deaths": 4,
+          "assists": 4,
+          "headshotPercent": 33,
+          "adr": 140
+        },
+        {
+          "nickname": "QweeZ",
+          "kills": 20,
+          "deaths": 2,
+          "assists": 3,
+          "headshotPercent": 35,
+          "adr": 122
+        },
+        {
+          "nickname": "ShArikS",
+          "kills": 13,
+          "deaths": 7,
+          "assists": 3,
+          "headshotPercent": 38,
+          "adr": 85
+        },
+        {
+          "nickname": "dark3n",
+          "kills": 7,
+          "deaths": 9,
+          "assists": 7,
+          "headshotPercent": 43,
+          "adr": 62,
+          "standIn": true
+        }
+      ]
+    }
+  ]
+}
