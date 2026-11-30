@@ -5,104 +5,480 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Матчи и результаты составов Vanguard Esports по Counter-Strike 2.">
-  <title>Матчи и турниры — Vanguard Esports</title>
+  <meta name="description" content="Официальные матчи, результаты и статистика игроков Vanguard Esports.">
+  <title>Матчи и статистика — Vanguard Esports</title>
   <link rel="stylesheet" href="style.css">
+
   <style>
-    .matches-page { padding: 54px 0 80px; }
-    .matches-intro { max-width: 720px; margin-bottom: 34px; }
-    .matches-intro p { color: #777; line-height: 1.7; }
-    .matches-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0; }
+    .matches-page {
+      padding-top: 75px;
+      padding-bottom: 100px;
+    }
+
+    .matches-intro {
+      max-width: 760px;
+      margin-bottom: 40px;
+    }
+
+    .matches-intro h1 {
+      font-size: clamp(40px, 7vw, 72px);
+      line-height: 1;
+      letter-spacing: -3px;
+      margin: 18px 0;
+      font-weight: 900;
+    }
+
+    .matches-intro p {
+      max-width: 650px;
+      color: #777;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .matches-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 30px 0 40px;
+    }
+
     .match-filter {
-      border: 1px solid #ddd; background: #fff; color: #222;
-      border-radius: 5px; padding: 11px 16px; font-weight: 700;
-      font-size: 13px; cursor: pointer;
+      border: 1px solid #ddd;
+      background: #fff;
+      color: #222;
+      border-radius: 5px;
+      padding: 11px 16px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s;
     }
-    .match-filter.active { background: #111; color: #fff; border-color: #111; }
-    .matches-section { margin-top: 42px; }
-    .matches-section h2 { font-size: 23px; margin-bottom: 17px; }
-    .section-note { color: #888; font-size: 13px; margin: -7px 0 18px; }
-    .match-list { display: grid; gap: 14px; }
+
+    .match-filter:hover {
+      border-color: #111;
+    }
+
+    .match-filter.active {
+      background: #111;
+      color: #fff;
+      border-color: #111;
+    }
+
+    .matches-section {
+      margin-top: 45px;
+    }
+
+    .matches-section h2 {
+      font-size: 27px;
+      margin: 0 0 8px;
+      letter-spacing: -.5px;
+    }
+
+    .section-note {
+      color: #888;
+      font-size: 13px;
+      margin: 0 0 20px;
+      line-height: 1.7;
+    }
+
+    .match-list {
+      display: grid;
+      gap: 18px;
+    }
+
     .match-card {
-      background: #fff; border: 1px solid #e8e8e8;
-      border-radius: 8px; padding: 22px;
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 10px;
+      padding: 25px;
+      min-width: 0;
+      transition: border-color .2s;
     }
-    .match-card[hidden] { display: none; }
+
+    .match-card:hover {
+      border-color: #bbb;
+    }
+
+    .match-card[hidden] {
+      display: none;
+    }
+
     .match-card-top {
-      display: flex; justify-content: space-between;
-      align-items: center; gap: 12px; flex-wrap: wrap;
-      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 25px;
     }
+
     .match-event {
-      color: #777; font-size: 11px; font-weight: 800;
-      letter-spacing: 1px; text-transform: uppercase;
+      color: #888;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
     }
+
     .match-status {
-      padding: 6px 9px; border-radius: 4px;
-      background: #eee; color: #333;
-      font-size: 10px; font-weight: 800; text-transform: uppercase;
+      padding: 7px 10px;
+      border-radius: 3px;
+      background: #f0f0f0;
+      color: #333;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .5px;
     }
-    .match-status.win { background: #e8f3eb; color: #28643a; }
-    .match-status.loss { background: #f7eaea; color: #983535; }
+
     .match-versus {
-      display: grid; grid-template-columns: 1fr auto 1fr;
-      align-items: center; gap: 15px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 18px;
     }
-    .match-team { font-size: 17px; font-weight: 800; }
-    .match-team:last-child { text-align: right; }
-    .match-score { font-size: 30px; font-weight: 900; white-space: nowrap; }
-    .match-meta { color: #888; font-size: 12px; margin-top: 18px; }
+
+    .match-team {
+      font-size: clamp(14px, 2.5vw, 19px);
+      font-weight: 900;
+      overflow-wrap: anywhere;
+    }
+
+    .match-team:last-child {
+      text-align: right;
+    }
+
+    .match-score {
+      font-size: clamp(25px, 5vw, 36px);
+      font-weight: 950;
+      letter-spacing: -1px;
+      white-space: nowrap;
+    }
+
+    .match-meta {
+      margin-top: 17px;
+      color: #888;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
     .map-results {
-      border-top: 1px solid #eee; margin-top: 20px;
-      padding-top: 15px; display: grid; gap: 10px;
+      display: grid;
+      gap: 9px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid #eee;
     }
+
     .map-result {
-      display: flex; justify-content: space-between;
-      gap: 12px; color: #666; font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      font-size: 13px;
+      color: #777;
     }
-    .map-result strong { color: #111; text-align: right; }
+
+    .map-result strong {
+      color: #111;
+      text-align: right;
+    }
+
+    .map-result-name {
+      font-weight: 800;
+      color: #222;
+    }
+
+    .map-technical {
+      color: #888;
+      font-size: 10px;
+      font-weight: 800;
+      margin-left: 5px;
+    }
+
     .match-details {
-      border-top: 1px solid #eee; margin-top: 18px; padding-top: 14px;
+      border-top: 1px solid #eee;
+      margin-top: 20px;
+      padding-top: 17px;
     }
+
     .match-details summary {
-      cursor: pointer; font-size: 13px; font-weight: 800;
-      color: #222; list-style-position: inside;
+      cursor: pointer;
+      color: #111;
+      font-size: 13px;
+      font-weight: 900;
+      list-style-position: inside;
     }
-    .match-details p { color: #777; font-size: 13px; line-height: 1.7; }
-    .match-mvp { font-weight: 800; color: #111; }
+
+    .match-details summary:hover {
+      color: #666;
+    }
+
+    .map-details {
+      margin-top: 20px;
+      border: 1px solid #e8e8e8;
+      border-radius: 7px;
+      overflow: hidden;
+    }
+
+    .map-details summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: #f7f7f7;
+      list-style: none;
+    }
+
+    .map-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .map-details summary::after {
+      content: "+";
+      font-size: 20px;
+      font-weight: 400;
+    }
+
+    .map-details[open] summary::after {
+      content: "−";
+    }
+
+    .map-summary-name {
+      font-weight: 900;
+      color: #111;
+    }
+
+    .map-summary-score {
+      margin-left: auto;
+      font-weight: 900;
+      color: #111;
+      white-space: nowrap;
+    }
+
+    .map-summary-mvp {
+      color: #777;
+      font-size: 10px;
+      font-weight: 800;
+      margin-left: 8px;
+    }
+
+    .map-content {
+      padding: 16px;
+    }
+
+    .map-description {
+      color: #777;
+      font-size: 12px;
+      line-height: 1.7;
+      margin: 0 0 15px;
+    }
+
+    .mvp-line {
+      margin-bottom: 14px;
+      padding: 11px 13px;
+      background: #f3f3f3;
+      border-radius: 5px;
+      font-size: 12px;
+      color: #555;
+    }
+
+    .mvp-line strong {
+      color: #111;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #eee;
+      border-radius: 5px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .player-stats {
+      width: 100%;
+      min-width: 700px;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .player-stats th {
+      padding: 12px 10px;
+      background: #f5f5f5;
+      color: #777;
+      font-size: 9px;
+      letter-spacing: .7px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .player-stats td {
+      padding: 13px 10px;
+      border-top: 1px solid #eee;
+      color: #333;
+      white-space: nowrap;
+    }
+
+    .player-stats th:first-child,
+    .player-stats td:first-child {
+      text-align: left;
+      padding-left: 14px;
+    }
+
+    .player-stats td:first-child {
+      font-weight: 900;
+      color: #111;
+    }
+
+    .player-stats tr.mvp-row td {
+      background: #fafafa;
+    }
+
+    .mvp-star {
+      font-size: 10px;
+      margin-left: 4px;
+    }
+
+    .no-stats {
+      padding: 20px;
+      background: #f6f6f6;
+      border-radius: 5px;
+      color: #777;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
     .empty-state {
-      display: none; padding: 24px; background: #fff;
-      border: 1px solid #eee; border-radius: 8px;
-      color: #777; font-size: 14px;
+      display: none;
+      padding: 25px;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      color: #777;
+      font-size: 13px;
+      line-height: 1.7;
     }
-    .empty-state.visible { display: block; }
-    .schedule-date {
-      display: inline-block; font-size: 12px; font-weight: 800;
-      color: #777; letter-spacing: 1px; margin-bottom: 13px;
+
+    .empty-state.visible {
+      display: block;
     }
-    .schedule-tbd { color: #888; font-size: 12px; }
-    @media (max-width: 650px) {
-      .matches-page { padding-top: 35px; }
-      .match-card { padding: 16px; }
-      .match-team { font-size: 13px; }
-      .match-score { font-size: 23px; }
-      .match-versus { gap: 8px; }
-      .match-filter { padding: 10px 12px; }
+
+    .loading-state {
+      padding: 25px;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      color: #777;
+      font-size: 13px;
+    }
+
+    .matches-note {
+      margin-top: 40px;
+      padding: 25px;
+      background: #f5f5f5;
+      border-radius: 9px;
+      color: #666;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .matches-note strong {
+      color: #111;
+    }
+
+    .matches-cta {
+      margin-top: 45px;
+      padding: 35px;
+      background: #111;
+      color: #fff;
+      border-radius: 10px;
+    }
+
+    .matches-cta h2 {
+      font-size: 27px;
+      margin: 12px 0;
+    }
+
+    .matches-cta p {
+      max-width: 600px;
+      color: #aaa;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .matches-cta a {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 12px 19px;
+      background: #fff;
+      color: #111;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    @media (max-width: 760px) {
+      .matches-page {
+        padding-top: 45px;
+        padding-bottom: 65px;
+      }
+
+      .matches-intro h1 {
+        letter-spacing: -2px;
+      }
+
+      .match-card {
+        padding: 18px;
+      }
+
+      .match-versus {
+        gap: 9px;
+      }
+
+      .match-team {
+        font-size: 13px;
+      }
+
+      .match-score {
+        font-size: 25px;
+      }
+
+      .match-filter {
+        padding: 10px 12px;
+      }
+
+      .map-content {
+        padding: 10px;
+      }
+
+      .matches-cta {
+        padding: 25px;
+      }
     }
   </style>
 </head>
+
 <body>
 
 <header class="header">
   <div class="container header-inner">
-    <a class="logo" href="index.html">VANGUARD</a>
+    <a href="index.html" class="logo">
+      <span class="logo-mark">VT</span>
+      <span class="logo-text">VANGUARD<small>ESPORTS</small></span>
+    </a>
+
     <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">
-      <span></span><span></span><span></span>
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
+
     <nav class="navigation" id="navigation">
       <a href="index.html">Главная</a>
       <a href="teams.html">Составы</a>
-      <a class="active" href="matches.html">Матчи</a>
+      <a href="matches.html" class="active">Матчи</a>
+      <a href="statistics.html">Статистика</a>
+      <a href="players.html">Игроки</a>
       <a href="news.html">Новости</a>
       <a href="awards.html">Награды</a>
       <a href="about.html">О нас</a>
@@ -114,11 +490,12 @@
 <main class="container matches-page">
 
   <section class="matches-intro">
-    <div class="eyebrow">Vanguard Esports / Competitive</div>
-    <h1>Матчи и результаты</h1>
+    <div class="section-label">VANGUARD / COMPETITIVE</div>
+    <h1>МАТЧИ И РЕЗУЛЬТАТЫ.</h1>
     <p>
-      Турнирная история, результаты встреч и расписание
-      соревновательных составов Vanguard Esports.
+      Официальная турнирная история Vanguard Esports.
+      Результаты серий, карты и индивидуальная статистика
+      каждого игрока.
     </p>
   </section>
 
@@ -126,183 +503,450 @@
     <button class="match-filter active" data-filter="all">Все матчи</button>
     <button class="match-filter" data-filter="upcoming">Предстоящие</button>
     <button class="match-filter" data-filter="completed">Завершённые</button>
-    <button class="match-filter" data-filter="Academy">Academy</button>
-    <button class="match-filter" data-filter="United">United</button>
+    <button class="match-filter" data-filter="Vanguard Academy">Academy</button>
+    <button class="match-filter" data-filter="Vanguard United">United</button>
+    <button class="match-filter" data-filter="Vanguard Main">Main</button>
+    <button class="match-filter" data-filter="Vanguard Junior">Junior</button>
   </div>
 
   <section class="matches-section">
-    <h2>Ближайшие матчи</h2>
-    <p class="section-note">Подтверждённое расписание Vanguard Esports</p>
+    <h2>Турнирная история</h2>
+    <p class="section-note">
+      Выбери матч и открой нужную карту, чтобы посмотреть статистику игроков.
+    </p>
 
-    <div class="match-list">
+    <div id="matchesLoading" class="loading-state">
+      Загружаем матчи и статистику...
+    </div>
 
-      <article class="match-card" data-team="Academy" data-status="upcoming">
-        <div class="schedule-date">30 НОЯБРЯ 2026</div>
-        <div class="match-card-top">
-          <span class="match-event">Турнир · Четвертьфинал</span>
-          <span class="match-status">Предстоящий</span>
-        </div>
-        <div class="match-versus">
-          <div class="match-team">Vanguard Academy</div>
-          <div class="match-score">VS</div>
-          <div class="match-team">Соперник TBD</div>
-        </div>
-        <div class="match-meta">
-          NLK League · Время и соперник уточняются
-        </div>
-      </article>
+    <div class="match-list" id="matchList"></div>
 
+    <div class="empty-state" id="emptyState">
+      В этой категории пока нет опубликованных матчей.
     </div>
   </section>
 
   <section class="matches-section">
-    <h2>Последние результаты</h2>
-    <p class="section-note">Завершённые матчи и турнирные встречи</p>
-
-    <div class="match-list">
-
-      <article class="match-card" data-team="United" data-status="completed">
-        <div class="match-card-top">
-          <span class="match-event">EGX LEAGUE · 29.11.2026</span>
-          <span class="match-status win">Победа</span>
-        </div>
-        <div class="match-versus">
-          <div class="match-team">Vanguard United</div>
-          <div class="match-score">2:1</div>
-          <div class="match-team">ONYX</div>
-        </div>
-        <div class="map-results">
-          <div class="map-result"><span>Cache</span><strong>13:8 · Победа</strong></div>
-          <div class="map-result"><span>Nuke</span><strong>8:13 · Поражение</strong></div>
-          <div class="map-result"><span>Mirage</span><strong>13:5 · Победа</strong></div>
-        </div>
-        <details class="match-details">
-          <summary>Информация о матче</summary>
-          <p>
-            Vanguard United прошла в полуфинал турнира.
-            <br>Cache — MVP Sos1ska, рейтинг 1.51.
-            <br>Nuke — MVP hardp0wer, рейтинг 1.98.
-            <br>Mirage — MVP hardp0wer, рейтинг 1.80.
-          </p>
-          <p>
-            На Nuke вместо Hatr1 выступал Sirovim.
-            На Mirage в матче также участвовал l1nex.
-          </p>
-        </details>
-      </article>
-
-      <article class="match-card" data-team="Academy" data-status="completed">
-        <div class="match-card-top">
-          <span class="match-event">NLK League · Четвертьфинал</span>
-          <span class="match-status loss">Поражение</span>
-        </div>
-        <div class="match-versus">
-          <div class="match-team">Vanguard Academy</div>
-          <div class="match-score">0:2</div>
-          <div class="match-team">Veil Team</div>
-        </div>
-        <div class="map-results">
-          <div class="map-result"><span>Nuke</span><strong>5:13</strong></div>
-          <div class="map-result"><span>Anubis</span><strong>8:13 · MVP l1nex</strong></div>
-        </div>
-        <div class="match-meta">
-          Состав: l1nex, rodyaipoteka, ShArikS, LunariX, dark3n.
-        </div>
-      </article>
-
-      <article class="match-card" data-team="Academy" data-status="completed">
-        <div class="match-card-top">
-          <span class="match-event">NLK League · 1/8 финала</span>
-          <span class="match-status win">Победа</span>
-        </div>
-        <div class="match-versus">
-          <div class="match-team">Vanguard Academy</div>
-          <div class="match-score">2:0</div>
-          <div class="match-team">FGS Academy</div>
-        </div>
-        <div class="map-results">
-          <div class="map-result"><span>Ancient</span><strong>13:1</strong></div>
-          <div class="map-result"><span>Mirage</span><strong>Техническая победа Vanguard</strong></div>
-        </div>
-        <details class="match-details">
-          <summary>Статистика игроков · Ancient</summary>
-          <p>
-            rodyaipoteka — 18 / 4 / 4 · HS 33% · ADR 140
-            <br>QweeZ — 20 / 2 / 3 · HS 35% · ADR 122
-            <br>ShArikS — 13 / 7 / 3 · HS 38% · ADR 85
-            <br>l1nex — 9 / 3 / 6 · HS 56% · ADR 66
-            <br>dark3n — 7 / 9 / 7 · HS 43% · ADR 62
-          </p>
-          <p>dark3n выступал в качестве стендина на этой встрече.</p>
-        </details>
-        <div class="match-meta">
-          Победа позволила Vanguard Academy пройти в четвертьфинал.
-        </div>
-      </article>
-
-      <article class="match-card" data-team="United" data-status="completed">
-        <div class="match-card-top">
-          <span class="match-event">NLK League · 1/8 финала</span>
-          <span class="match-status loss">Поражение</span>
-        </div>
-        <div class="match-versus">
-          <div class="match-team">Vanguard United</div>
-          <div class="match-score">0:2</div>
-          <div class="match-team">Соперник</div>
-        </div>
-        <div class="map-results">
-          <div class="map-result"><span>Cache</span><strong>13:7</strong></div>
-          <div class="map-result"><span>Anubis</span><strong>13:4</strong></div>
-        </div>
-        <div class="match-meta">
-          Название команды соперника в опубликованных данных не указано.
-        </div>
-      </article>
-
+    <h2>Предстоящие матчи</h2>
+    <p class="section-note">
+      Здесь будут отображаться встречи с подтверждённым расписанием.
+    </p>
+    <div class="empty-state visible">
+      На данный момент подтверждённых будущих матчей нет.
+      Следи за обновлениями Vanguard Esports.
     </div>
+  </section>
 
-    <div class="empty-state" id="emptyState">
-      В выбранной категории пока нет матчей.
-    </div>
+  <div class="matches-note">
+    <strong>Правила статистики Vanguard.</strong><br>
+    Учитываются только официальные матчи.
+    Статистика каждой карты записывается отдельно.
+    Технические результаты не создают индивидуальную статистику.
+    Выступления стенд-инов засчитываются в личную карьеру игроков,
+    даже если они представляли другой состав Vanguard.
+  </div>
+
+  <section class="matches-cta">
+    <div class="section-label">PLAYER PERFORMANCE</div>
+    <h2>Следи за статистикой игроков.</h2>
+    <p>
+      Смотри личные показатели, сравнивай результаты и изучай
+      историю выступлений участников Vanguard Esports.
+    </p>
+    <a href="statistics.html">Открыть статистику →</a>
   </section>
 
 </main>
 
 <footer class="footer">
   <div class="container">
-    VANGUARD ESPORTS · MORE THAN A TEAM
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-mark">VT</span>
+          <span class="logo-text">VANGUARD<small>ESPORTS</small></span>
+        </a>
+        <p>More Than A Team.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="teams.html">Составы</a>
+        <a href="matches.html">Матчи</a>
+        <a href="statistics.html">Статистика</a>
+        <a href="players.html">Игроки</a>
+        <a href="news.html">Новости</a>
+        <a href="awards.html">Награды</a>
+        <a href="about.html">О нас</a>
+        <a href="contacts.html">Контакты</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Vanguard Esports. All rights reserved.</p>
+      <span>MORE THAN A TEAM</span>
+    </div>
   </div>
 </footer>
 
 <script>
-  const filterButtons = document.querySelectorAll(".match-filter");
-  const matchCards = document.querySelectorAll(".match-card");
+  const matchList = document.getElementById("matchList");
+  const matchesLoading = document.getElementById("matchesLoading");
   const emptyState = document.getElementById("emptyState");
+  const filterButtons = document.querySelectorAll(".match-filter");
+
+  let allMatchCards = [];
+
+  function createElement(tag, className, text) {
+    const element = document.createElement(tag);
+
+    if (className) {
+      element.className = className;
+    }
+
+    if (text !== undefined && text !== null) {
+      element.textContent = text;
+    }
+
+    return element;
+  }
+
+  function displayValue(value, suffix = "") {
+    if (value === null || value === undefined || value === "") {
+      return "—";
+    }
+
+    return value + suffix;
+  }
+
+  function getSeriesResult(result) {
+    const parts = String(result).split(":").map(Number);
+
+    if (parts.length !== 2 || parts.some(Number.isNaN)) {
+      return "ЗАВЕРШЁН";
+    }
+
+    return parts[0] > parts[1] ? "ПОБЕДА" : "ПОРАЖЕНИЕ";
+  }
+
+  function formatDate(date) {
+    if (!date) return "";
+
+    const parsed = new Date(date + "T12:00:00");
+
+    if (Number.isNaN(parsed.getTime())) return date;
+
+    return parsed.toLocaleDateString("ru-RU", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric"
+    });
+  }
+
+  function createPlayerTable(players, mvp) {
+    const scroll = createElement("div", "table-scroll");
+    const table = createElement("table", "player-stats");
+    const thead = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+
+    const headers = [
+      "ИГРОК",
+      "K / D / A",
+      "RATING",
+      "ADR",
+      "KAST",
+      "HS %",
+      "IMPACT"
+    ];
+
+    headers.forEach(label => {
+      headerRow.appendChild(createElement("th", "", label));
+    });
+
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+
+    players.forEach(player => {
+      const row = document.createElement("tr");
+      const isMvp = player.nickname === mvp;
+
+      if (isMvp) {
+        row.className = "mvp-row";
+      }
+
+      const nicknameCell = document.createElement("td");
+      nicknameCell.textContent = player.nickname;
+
+      if (isMvp) {
+        nicknameCell.appendChild(
+          createElement("span", "mvp-star", "★ MVP")
+        );
+      }
+
+      row.appendChild(nicknameCell);
+
+      const values = [
+        `${player.kills ?? "—"} / ${player.deaths ?? "—"} / ${player.assists ?? "—"}`,
+        displayValue(player.rating),
+        displayValue(player.adr),
+        displayValue(player.kast, "%"),
+        displayValue(player.hs, "%"),
+        displayValue(player.impact, "%")
+      ];
+
+      values.forEach(value => {
+        row.appendChild(createElement("td", "", value));
+      });
+
+      tbody.appendChild(row);
+    });
+
+    table.appendChild(tbody);
+    scroll.appendChild(table);
+
+    return scroll;
+  }
+
+  function createMapDetails(map) {
+    const details = createElement("details", "map-details");
+    const summary = document.createElement("summary");
+
+    summary.appendChild(
+      createElement("span", "map-summary-name", map.name)
+    );
+
+    summary.appendChild(
+      createElement("span", "map-summary-score", map.score || "—")
+    );
+
+    if (map.mvp) {
+      summary.appendChild(
+        createElement("span", "map-summary-mvp", "★ " + map.mvp)
+      );
+    }
+
+    details.appendChild(summary);
+
+    const content = createElement("div", "map-content");
+
+    if (map.technical) {
+      content.appendChild(
+        createElement(
+          "div",
+          "no-stats",
+          "Технический результат. Индивидуальная статистика игроков на этой карте не фиксировалась."
+        )
+      );
+    } else if (Array.isArray(map.players) && map.players.length > 0) {
+      if (map.mvp) {
+        const mvpPlayer = map.players.find(
+          player => player.nickname === map.mvp
+        );
+
+        const mvpLine = createElement("div", "mvp-line");
+        mvpLine.appendChild(
+          createElement("strong", "", "★ MVP карты: ")
+        );
+        mvpLine.appendChild(
+          document.createTextNode(map.mvp)
+        );
+
+        if (mvpPlayer && mvpPlayer.rating !== null) {
+          mvpLine.appendChild(
+            document.createTextNode(" · Rating " + mvpPlayer.rating)
+          );
+        }
+
+        content.appendChild(mvpLine);
+      }
+
+      content.appendChild(
+        createElement(
+          "p",
+          "map-description",
+          "Индивидуальные показатели игроков Vanguard на карте " + map.name + "."
+        )
+      );
+
+      content.appendChild(createPlayerTable(map.players, map.mvp));
+    } else {
+      content.appendChild(
+        createElement(
+          "div",
+          "no-stats",
+          "Индивидуальная статистика для этой карты пока не добавлена."
+        )
+      );
+    }
+
+    details.appendChild(content);
+
+    return details;
+  }
+
+  function createMatchCard(match) {
+    const card = createElement("article", "match-card");
+    card.dataset.team = match.team;
+    card.dataset.status = "completed";
+
+    const top = createElement("div", "match-card-top");
+
+    let eventText = `${match.tournament || "Турнир"} · ${match.stage || "Матч"}`;
+
+    if (match.date) {
+      eventText += " · " + formatDate(match.date);
+    }
+
+    top.appendChild(createElement("span", "match-event", eventText));
+
+    const result = getSeriesResult(match.series_result);
+
+    top.appendChild(
+      createElement("span", "match-status", result)
+    );
+
+    card.appendChild(top);
+
+    const versus = createElement("div", "match-versus");
+
+    versus.appendChild(
+      createElement("div", "match-team", match.team)
+    );
+
+    versus.appendChild(
+      createElement("div", "match-score", match.series_result || "—")
+    );
+
+    const opponent = createElement("div", "match-team", match.opponent);
+    opponent.style.textAlign = "right";
+    versus.appendChild(opponent);
+
+    card.appendChild(versus);
+
+    const meta = createElement(
+      "div",
+      "match-meta",
+      "Состав: " + match.team + " · " + (match.stage || "Официальный матч")
+    );
+
+    card.appendChild(meta);
+
+    const mapResults = createElement("div", "map-results");
+
+    (match.maps || []).forEach(map => {
+      const line = createElement("div", "map-result");
+      const name = createElement("span", "map-result-name", map.name);
+
+      if (map.technical) {
+        name.appendChild(
+          createElement("span", "map-technical", "ТЕХНИЧЕСКАЯ")
+        );
+      }
+
+      line.appendChild(name);
+
+      let scoreText = map.score || "—";
+
+      if (map.technical) {
+        scoreText += " · Технический результат";
+      } else if (map.result === "win") {
+        scoreText += " · Победа";
+      } else if (map.result === "loss") {
+        scoreText += " · Поражение";
+      }
+
+      line.appendChild(
+        createElement("strong", "", scoreText)
+      );
+
+      mapResults.appendChild(line);
+    });
+
+    card.appendChild(mapResults);
+
+    const matchDetails = createElement("details", "match-details");
+    const matchSummary = createElement(
+      "summary",
+      "",
+      "Открыть статистику по картам"
+    );
+
+    matchDetails.appendChild(matchSummary);
+
+    (match.maps || []).forEach(map => {
+      matchDetails.appendChild(createMapDetails(map));
+    });
+
+    card.appendChild(matchDetails);
+
+    return card;
+  }
+
+  function applyFilter(filter) {
+    let visibleCount = 0;
+
+    allMatchCards.forEach(card => {
+      let visible = false;
+
+      if (filter === "all" || filter === "completed") {
+        visible = true;
+      } else if (filter === "upcoming") {
+        visible = false;
+      } else {
+        visible = card.dataset.team === filter;
+      }
+
+      card.hidden = !visible;
+
+      if (visible) visibleCount++;
+    });
+
+    emptyState.classList.toggle("visible", visibleCount === 0);
+  }
+
+  async function loadMatches() {
+    try {
+      const response = await fetch("statistics-data.json", {
+        cache: "no-cache"
+      });
+
+      if (!response.ok) {
+        throw new Error("Не удалось загрузить statistics-data.json");
+      }
+
+      const data = await response.json();
+
+      if (!Array.isArray(data.matches)) {
+        throw new Error("В файле отсутствует список матчей");
+      }
+
+      matchList.replaceChildren();
+      allMatchCards = [];
+
+      data.matches.forEach(match => {
+        const card = createMatchCard(match);
+        matchList.appendChild(card);
+        allMatchCards.push(card);
+      });
+
+      matchesLoading.hidden = true;
+      applyFilter("all");
+
+    } catch (error) {
+      matchesLoading.textContent =
+        "Не удалось загрузить статистику. Проверь наличие файла statistics-data.json и его корректность.";
+
+      console.error(error);
+    }
+  }
 
   filterButtons.forEach(button => {
     button.addEventListener("click", () => {
       filterButtons.forEach(item => item.classList.remove("active"));
       button.classList.add("active");
 
-      const filter = button.dataset.filter;
-      let visibleCount = 0;
-
-      matchCards.forEach(card => {
-        const team = card.dataset.team;
-        const status = card.dataset.status;
-
-        let visible = false;
-
-        if (filter === "all") visible = true;
-        if (filter === "upcoming") visible = status === "upcoming";
-        if (filter === "completed") visible = status === "completed";
-        if (filter === "Academy" || filter === "United") visible = team === filter;
-
-        card.hidden = !visible;
-        if (visible) visibleCount++;
-      });
-
-      emptyState.classList.toggle("visible", visibleCount === 0);
+      applyFilter(button.dataset.filter);
     });
   });
 
@@ -312,10 +956,21 @@
   if (menuToggle && navigation) {
     menuToggle.addEventListener("click", () => {
       const isOpen = navigation.classList.toggle("open");
+
       menuToggle.classList.toggle("active", isOpen);
       menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
+
+    navigation.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("open");
+        menuToggle.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
   }
+
+  loadMatches();
 </script>
 
 </body>
