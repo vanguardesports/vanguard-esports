@@ -5,21 +5,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Контакты Vanguard Esports.">
+  <meta name="description" content="Официальные контакты Vanguard Esports. Связь, сотрудничество и обращения.">
   <title>Контакты — Vanguard Esports</title>
   <link rel="stylesheet" href="style.css">
+
   <style>
     .contacts-page {
-      padding: 80px 0;
+      padding: 80px 0 110px;
     }
 
     .contacts-intro {
-      margin-bottom: 55px;
+      max-width: 760px;
+      margin-bottom: 60px;
     }
 
     .contacts-intro h1 {
       font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.05;
+      letter-spacing: -3px;
       margin: 18px 0;
+    }
+
+    .contacts-intro p {
+      color: #777;
+      font-size: 18px;
+      line-height: 1.8;
+      max-width: 600px;
+    }
+
+    .contacts-section-title {
+      margin-bottom: 25px;
+    }
+
+    .contacts-section-title h2 {
+      font-size: clamp(27px, 4vw, 38px);
+      margin: 12px 0;
     }
 
     .contacts-grid {
@@ -30,14 +50,21 @@
 
     .contact-card {
       border: 1px solid #dedede;
-      padding: 30px;
+      padding: 32px;
       min-width: 0;
+      background: #fff;
+      transition: .25s ease;
     }
 
-    .contact-card span {
+    .contact-card:hover {
+      border-color: #999;
+      transform: translateY(-3px);
+    }
+
+    .contact-card > span {
       color: #888;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 800;
       letter-spacing: 3px;
     }
 
@@ -48,23 +75,91 @@
 
     .contact-card p {
       color: #777;
-      line-height: 1.7;
+      line-height: 1.8;
+      font-size: 15px;
       overflow-wrap: anywhere;
+      margin-bottom: 20px;
     }
 
     .contact-card a {
       display: inline-block;
-      margin-top: 15px;
+      margin-top: 5px;
       color: #111;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
       text-decoration: none;
       border-bottom: 1px solid #111;
-      padding-bottom: 5px;
+      padding-bottom: 6px;
+    }
+
+    .contact-card a:hover {
+      opacity: .6;
+    }
+
+    .contact-note {
+      margin-top: 55px;
+      padding: 32px;
+      background: #f4f4f4;
+      border-left: 3px solid #111;
+    }
+
+    .contact-note h2 {
+      font-size: 23px;
+      margin: 0 0 12px;
+    }
+
+    .contact-note p {
+      color: #666;
+      line-height: 1.8;
+      font-size: 15px;
+      max-width: 750px;
+      margin: 0;
+    }
+
+    .contacts-bottom {
+      margin-top: 55px;
+      text-align: center;
+    }
+
+    .contacts-bottom h2 {
+      font-size: clamp(25px, 4vw, 36px);
+      margin-bottom: 12px;
+    }
+
+    .contacts-bottom p {
+      color: #777;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .contacts-bottom a {
+      display: inline-block;
+      padding: 15px 25px;
+      background: #111;
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      transition: .2s ease;
+    }
+
+    .contacts-bottom a:hover {
+      background: #444;
     }
 
     @media (max-width: 650px) {
       .contacts-page {
-        padding: 55px 0;
+        padding: 55px 0 75px;
+      }
+
+      .contacts-intro {
+        margin-bottom: 45px;
+      }
+
+      .contacts-intro h1 {
+        letter-spacing: -2px;
       }
 
       .contacts-grid {
@@ -72,74 +167,184 @@
       }
 
       .contact-card {
+        padding: 25px;
+      }
+
+      .contact-note {
         padding: 24px;
+        margin-top: 40px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .contact-card,
+      .contact-card a,
+      .contacts-bottom a {
+        transition: none;
       }
     }
   </style>
 </head>
+
 <body>
 
   <header class="header">
     <div class="container header-inner">
       <a href="index.html" class="logo">
         <span class="logo-mark">VT</span>
-        <span class="logo-text">VANGUARD<small>ESPORTS</small></span>
+        <span class="logo-text">
+          VANGUARD<small>ESPORTS</small>
+        </span>
       </a>
 
       <button class="menu-toggle" id="menuToggle"
-        aria-label="Открыть меню">
+        aria-label="Открыть меню"
+        aria-expanded="false"
+        aria-controls="navigation">
         <span></span><span></span><span></span>
       </button>
 
       <nav class="navigation" id="navigation">
-      <a href="index.html">Главная</a>
-      <a href="teams.html">Составы</a>
-      <a href="matches.html">Матчи</a>
-      <a href="news.html">Новости</a>
-      <a href="awards.html">Награды</a>
-      <a href="about.html">О нас</a>
-      <a href="contacts.html" class="active" aria-current="page">Контакты</a>
-    </nav>
+        <a href="index.html">Главная</a>
+        <a href="teams.html">Составы</a>
+        <a href="matches.html">Матчи</a>
+        <a href="statistics.html">Статистика</a>
+        <a href="players.html">Игроки</a>
+        <a href="news.html">Новости</a>
+        <a href="awards.html">Награды</a>
+        <a href="about.html">О нас</a>
+        <a href="contacts.html" class="active" aria-current="page">Контакты</a>
+      </nav>
     </div>
   </header>
 
   <main class="contacts-page">
     <div class="container">
 
-      <div class="contacts-intro">
+      <section class="contacts-intro">
         <div class="section-label">GET IN TOUCH</div>
         <h1>Контакты</h1>
-        <p>Свяжитесь с Vanguard Esports по вопросам сотрудничества и организации.</p>
-      </div>
+        <p>
+          Vanguard Esports открыт к новым возможностям,
+          сотрудничеству и общению с игровым сообществом.
+          Выберите подходящее направление обращения.
+        </p>
+      </section>
 
-      <div class="contacts-grid">
+      <section>
+        <div class="contacts-section-title">
+          <div class="section-label">CONTACT CHANNELS</div>
+          <h2>Связаться с нами</h2>
+        </div>
 
-        <article class="contact-card">
-          <span>GENERAL CONTACT</span>
-          <h2>Общие вопросы</h2>
-          <p>Обращения, предложения и вопросы об организации.</p>
-          <a href="https://t.me/vanguard_esports" target="_blank" rel="noopener noreferrer">
-            Telegram ↗
-          </a>
-        </article>
+        <div class="contacts-grid">
 
-        <article class="contact-card">
-          <span>PARTNERSHIP</span>
-          <h2>Сотрудничество</h2>
-          <p>Предложения о партнёрстве и совместных проектах.</p>
-          <a href="https://t.me/vanguard_esports" target="_blank" rel="noopener noreferrer">
-            Связаться ↗
-          </a>
-        </article>
+          <article class="contact-card">
+            <span>GENERAL CONTACT</span>
+            <h2>Общие вопросы</h2>
+            <p>
+              Обращения, предложения, вопросы об организации
+              и её деятельности.
+            </p>
+            <a href="https://t.me/vanguard_esports"
+              target="_blank"
+              rel="noopener noreferrer">
+              ОФИЦИАЛЬНЫЙ TELEGRAM ↗
+            </a>
+          </article>
 
-      </div>
+          <article class="contact-card">
+            <span>PARTNERSHIP</span>
+            <h2>Сотрудничество</h2>
+            <p>
+              Предложения о партнёрстве, совместных проектах,
+              медиа и других возможностях взаимодействия.
+            </p>
+            <a href="https://t.me/vanguard_esports"
+              target="_blank"
+              rel="noopener noreferrer">
+              СВЯЗАТЬСЯ ↗
+            </a>
+          </article>
+
+          <article class="contact-card">
+            <span>RECRUITMENT</span>
+            <h2>Набор игроков</h2>
+            <p>
+              Вопросы о наборе в составы Vanguard Esports,
+              просмотрах и открытых позициях.
+            </p>
+            <a href="https://t.me/vanguard_esports"
+              target="_blank"
+              rel="noopener noreferrer">
+              УЗНАТЬ ПОДРОБНОСТИ ↗
+            </a>
+          </article>
+
+          <article class="contact-card">
+            <span>STAFF & MEDIA</span>
+            <h2>Персонал и медиа</h2>
+            <p>
+              Обращения по вопросам работы в организации,
+              создания контента и участия в медиа-команде.
+            </p>
+            <a href="https://t.me/vanguard_esports"
+              target="_blank"
+              rel="noopener noreferrer">
+              ОТПРАВИТЬ ОБРАЩЕНИЕ ↗
+            </a>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="contact-note">
+        <h2>Официальный канал связи</h2>
+        <p>
+          Для обращений используйте Telegram Vanguard Esports.
+          Пожалуйста, указывайте тему сообщения и кратко
+          описывайте вопрос — это поможет быстрее направить
+          обращение ответственному представителю организации.
+        </p>
+      </section>
+
+      <section class="contacts-bottom">
+        <div class="section-label">VANGUARD ESPORTS</div>
+        <h2>MORE THAN A TEAM.</h2>
+        <p>
+          Открыты к новым знакомствам, идеям и сотрудничеству.
+        </p>
+        <a href="https://t.me/vanguard_esports"
+          target="_blank"
+          rel="noopener noreferrer">
+          НАПИСАТЬ В TELEGRAM ↗
+        </a>
+      </section>
+
     </div>
   </main>
 
   <footer class="footer">
-    <div class="container footer-bottom">
-      <span>© 2026 Vanguard Esports. Все права защищены.</span>
-      <span>MORE THAN A TEAM.</span>
+    <div class="container">
+
+      <div class="footer-main">
+        <a href="index.html" class="logo">
+          <span class="logo-mark">VT</span>
+          <span class="logo-text">
+            VANGUARD<small>ESPORTS</small>
+          </span>
+        </a>
+
+        <div class="footer-description">
+          MORE THAN A TEAM.
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Vanguard Esports. Все права защищены.</span>
+        <span>MORE THAN A TEAM.</span>
+      </div>
+
     </div>
   </footer>
 
@@ -148,14 +353,16 @@
     const navigation = document.getElementById('navigation');
 
     menuToggle.addEventListener('click', () => {
-      navigation.classList.toggle('open');
-      menuToggle.classList.toggle('active');
+      const isOpen = navigation.classList.toggle('open');
+      menuToggle.classList.toggle('active', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
     navigation.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         navigation.classList.remove('open');
         menuToggle.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
       });
     });
   </script>
