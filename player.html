@@ -5,34 +5,50 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Индивидуальный профиль игрока Vanguard Esports.">
   <title>Профиль игрока — Vanguard Esports</title>
   <link rel="stylesheet" href="style.css">
+
   <style>
     .profile-page {
-      max-width: 1100px;
+      max-width: 1150px;
       margin: 50px auto;
-      padding: 0 20px;
+      padding: 0 20px 80px;
     }
+
     .profile-back {
       display: inline-block;
       margin-bottom: 25px;
       color: #777;
       text-decoration: none;
+      font-size: 13px;
     }
+
+    .profile-back:hover {
+      color: #111;
+    }
+
+    .profile-heading {
+      margin-bottom: 18px;
+      color: #888;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
     .profile-card {
       border: 1px solid #e5e5e5;
-      border-radius: 16px;
       padding: 35px;
       display: flex;
       align-items: center;
       gap: 30px;
       background: #fff;
     }
+
     .profile-avatar {
       width: 120px;
       height: 120px;
       min-width: 120px;
-      border-radius: 18px;
       background: #111;
       color: #fff;
       display: flex;
@@ -42,97 +58,320 @@
       font-weight: 900;
       letter-spacing: -3px;
     }
+
     .profile-name {
-      font-size: 38px;
+      font-size: clamp(29px, 5vw, 43px);
       font-weight: 900;
       margin: 0 0 10px;
       overflow-wrap: anywhere;
+      letter-spacing: -1px;
     }
+
     .profile-team {
       color: #777;
       margin: 0 0 15px;
+      font-size: 14px;
     }
+
     .profile-status {
       display: inline-block;
       border: 1px solid #ddd;
-      border-radius: 30px;
       padding: 7px 13px;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .5px;
     }
+
     .profile-section {
-      margin-top: 35px;
+      margin-top: 42px;
     }
+
     .profile-section h2 {
       font-size: 23px;
-      margin-bottom: 18px;
+      font-weight: 850;
+      margin: 0 0 18px;
     }
+
+    .profile-section-description {
+      color: #888;
+      font-size: 13px;
+      line-height: 1.7;
+      margin: -7px 0 20px;
+    }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .stat-card {
+      border: 1px solid #e8e8e8;
+      background: #fff;
+      padding: 20px;
+    }
+
+    .stat-card span {
+      display: block;
+      color: #888;
+      font-size: 11px;
+      margin-bottom: 10px;
+    }
+
+    .stat-card strong {
+      font-size: 27px;
+      font-weight: 900;
+    }
+
     .profile-info {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
+
     .info-item {
       border: 1px solid #e8e8e8;
-      border-radius: 12px;
       padding: 18px;
       background: #fff;
+      min-width: 0;
     }
+
     .info-label {
       display: block;
       color: #888;
-      font-size: 12px;
+      font-size: 11px;
       margin-bottom: 8px;
     }
+
     .info-value {
-      font-size: 16px;
+      font-size: 15px;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .history-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .history-item {
+      border: 1px solid #e8e8e8;
+      padding: 17px 19px;
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .history-item strong {
+      font-size: 14px;
+    }
+
+    .history-item span {
+      color: #888;
+      font-size: 12px;
+    }
+
+    .history-matches {
+      display: grid;
+      gap: 12px;
+    }
+
+    .match-card {
+      border: 1px solid #e8e8e8;
+      padding: 20px;
+      background: #fff;
+    }
+
+    .match-card-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .match-card-head strong {
+      font-size: 15px;
+    }
+
+    .match-card-head span {
+      font-size: 11px;
+      color: #888;
+    }
+
+    .match-card-details {
+      color: #777;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .match-card-details strong {
+      color: #111;
+    }
+
+    .profile-table-wrap {
+      overflow-x: auto;
+      border: 1px solid #e8e8e8;
+      background: #fff;
+    }
+
+    .profile-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+      font-size: 12px;
+    }
+
+    .profile-table th,
+    .profile-table td {
+      padding: 14px 12px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .profile-table th {
+      background: #f8f8f8;
+      color: #888;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .profile-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .profile-table td:first-child {
       font-weight: 800;
     }
+
+    .profile-note {
+      color: #888;
+      line-height: 1.7;
+      font-size: 12px;
+      margin-top: 18px;
+    }
+
     .profile-action {
       display: inline-block;
-      margin-top: 25px;
+      margin-top: 22px;
       padding: 13px 20px;
       background: #111;
       color: #fff;
       text-decoration: none;
-      border-radius: 9px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 800;
     }
-    .profile-note {
-      color: #777;
-      line-height: 1.6;
-      font-size: 14px;
+
+    .profile-action:hover {
+      background: #333;
     }
+
     .not-found {
       text-align: center;
-      padding: 70px 20px;
+      padding: 75px 20px;
+      border: 1px solid #e8e8e8;
     }
-    @media (max-width: 600px) {
+
+    .not-found h1 {
+      font-size: 30px;
+      margin: 0 0 12px;
+    }
+
+    .loading-state {
+      text-align: center;
+      padding: 35px;
+      border: 1px solid #eee;
+      color: #888;
+    }
+
+    .empty-state {
+      padding: 25px;
+      border: 1px solid #eee;
+      color: #888;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .positive {
+      color: #16834b;
+      font-weight: 800;
+    }
+
+    .negative {
+      color: #b33a3a;
+      font-weight: 800;
+    }
+
+    @media(max-width: 800px) {
+      .profile-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 600px) {
+      .profile-page {
+        margin-top: 35px;
+      }
+
       .profile-card {
         padding: 22px;
         flex-direction: column;
         align-items: flex-start;
+        gap: 20px;
       }
-      .profile-name {
-        font-size: 29px;
+
+      .profile-avatar {
+        width: 90px;
+        height: 90px;
+        min-width: 90px;
+        font-size: 30px;
       }
+
       .profile-info {
         grid-template-columns: 1fr;
+      }
+
+      .stat-card {
+        padding: 15px;
+      }
+
+      .stat-card strong {
+        font-size: 23px;
       }
     }
   </style>
 </head>
+
 <body>
 
-<header class="site-header">
+<header class="header">
   <div class="container header-inner">
-    <a class="logo" href="index.html">VT<span>.</span></a>
-    <nav class="main-nav">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">VT</span>
+      <span class="logo-text">
+        VANGUARD
+        <small>ESPORTS</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Открыть меню" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="navigation" id="navigation">
       <a href="index.html">Главная</a>
       <a href="teams.html">Составы</a>
       <a href="matches.html">Матчи</a>
       <a href="statistics.html">Статистика</a>
-      <a href="players.html">Игроки</a>
+      <a href="players.html" class="active">Игроки</a>
       <a href="news.html">Новости</a>
       <a href="awards.html">Награды</a>
       <a href="about.html">О нас</a>
@@ -142,13 +381,43 @@
 </header>
 
 <main class="profile-page">
+
   <a class="profile-back" href="players.html">← Все игроки</a>
-  <div id="profile-content"></div>
+
+  <div id="profile-content">
+    <div class="loading-state">Загрузка профиля игрока...</div>
+  </div>
+
 </main>
 
-<footer class="site-footer">
+<footer class="footer">
   <div class="container">
-    <p>© 2026 Vanguard Esports. More Than A Team.</p>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-mark">VT</span>
+          <span class="logo-text">
+            VANGUARD
+            <small>ESPORTS</small>
+          </span>
+        </a>
+        <p>More Than A Team.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="teams.html">Составы</a>
+        <a href="matches.html">Матчи</a>
+        <a href="statistics.html">Статистика</a>
+        <a href="players.html">Игроки</a>
+        <a href="news.html">Новости</a>
+        <a href="contacts.html">Контакты</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Vanguard Esports. Все права защищены.</span>
+      <span>MORE THAN A TEAM.</span>
+    </div>
   </div>
 </footer>
 
@@ -186,61 +455,392 @@ const nickname = new URLSearchParams(window.location.search).get("id");
 const player = nickname ? players[nickname] : null;
 const content = document.getElementById("profile-content");
 
-if (!player) {
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function format(value, digits = 2) {
+  return value === null || value === undefined
+    ? "—"
+    : Number(value).toFixed(digits);
+}
+
+function showNotFound() {
   content.innerHTML = `
     <div class="not-found">
       <h1>Игрок не найден</h1>
-      <p class="profile-note">Проверь ссылку или вернись к списку игроков.</p>
-      <a class="profile-action" href="players.html">Все игроки</a>
+      <p class="profile-note">
+        Проверь ссылку или вернись к списку игроков.
+      </p>
+      <a class="profile-action" href="players.html">ВСЕ ИГРОКИ</a>
     </div>
   `;
-} else {
-  const initials = nickname.slice(0, 2).toUpperCase();
+}
+
+function calculateStats(matches, nick) {
+  const stats = {
+    maps: 0,
+    kills: 0,
+    deaths: 0,
+    assists: 0,
+    ratingSum: 0,
+    ratingCount: 0,
+    adrSum: 0,
+    adrCount: 0,
+    kastSum: 0,
+    kastCount: 0,
+    hsSum: 0,
+    hsCount: 0,
+    impactSum: 0,
+    impactCount: 0,
+    mvps: 0,
+    teams: new Set(),
+    mapHistory: []
+  };
+
+  matches.forEach(match => {
+    (match.maps || []).forEach(map => {
+      if (map.technical) return;
+
+      const row = (map.players || []).find(
+        item => item.nickname === nick
+      );
+
+      if (!row) return;
+
+      stats.maps++;
+      stats.kills += Number(row.kills) || 0;
+      stats.deaths += Number(row.deaths) || 0;
+      stats.assists += Number(row.assists) || 0;
+
+      if (match.team) {
+        stats.teams.add(match.team);
+      }
+
+      const fields = [
+        ["rating", "ratingSum", "ratingCount"],
+        ["adr", "adrSum", "adrCount"],
+        ["kast", "kastSum", "kastCount"],
+        ["hs", "hsSum", "hsCount"],
+        ["impact", "impactSum", "impactCount"]
+      ];
+
+      fields.forEach(([field, sum, count]) => {
+        if (typeof row[field] === "number" &&
+            Number.isFinite(row[field])) {
+          stats[sum] += row[field];
+          stats[count]++;
+        }
+      });
+
+      if (map.mvp === nick) {
+        stats.mvps++;
+      }
+
+      stats.mapHistory.push({
+        team: match.team || "Vanguard Esports",
+        opponent: match.opponent || "Соперник",
+        tournament: match.tournament || "Официальный матч",
+        stage: match.stage || "",
+        date: match.date || "",
+        seriesResult: match.series_result || "",
+        map: map.name || "Карта",
+        score: map.score || "—",
+        result: map.result || "",
+        kills: Number(row.kills) || 0,
+        deaths: Number(row.deaths) || 0,
+        assists: Number(row.assists) || 0,
+        rating: row.rating,
+        adr: row.adr,
+        kast: row.kast,
+        hs: row.hs,
+        impact: row.impact,
+        mvp: map.mvp === nick
+      });
+    });
+  });
+
+  stats.kd = stats.deaths
+    ? stats.kills / stats.deaths
+    : stats.kills;
+
+  stats.rating = stats.ratingCount
+    ? stats.ratingSum / stats.ratingCount
+    : null;
+
+  stats.adr = stats.adrCount
+    ? stats.adrSum / stats.adrCount
+    : null;
+
+  stats.kast = stats.kastCount
+    ? stats.kastSum / stats.kastCount
+    : null;
+
+  stats.hs = stats.hsCount
+    ? stats.hsSum / stats.hsCount
+    : null;
+
+  stats.impact = stats.impactCount
+    ? stats.impactSum / stats.impactCount
+    : null;
+
+  return stats;
+}
+
+function renderProfile(stats) {
+  const safeNick = escapeHTML(nickname);
+  const initials = escapeHTML(
+    nickname.replace(/[^a-zA-Z0-9]/g, "").slice(0, 2).toUpperCase()
+  );
+
+  const safeTeam = escapeHTML(player.team);
+  const safeStatus = escapeHTML(player.status);
+
+  const historyTeams = [...stats.teams];
+
+  const historyHTML = historyTeams.length
+    ? historyTeams.map(team => `
+        <div class="history-item">
+          <strong>${escapeHTML(team)}</strong>
+          <span>Официальные выступления</span>
+        </div>
+      `).join("")
+    : '<div class="empty-state">Пока нет подтверждённых выступлений.</div>';
+
+  const matchHTML = stats.mapHistory.length
+    ? stats.mapHistory.slice().reverse().map(item => `
+        <div class="match-card">
+          <div class="match-card-head">
+            <strong>
+              ${escapeHTML(item.team)} — ${escapeHTML(item.opponent)}
+            </strong>
+            <span>
+              ${escapeHTML(item.tournament)}
+              ${item.stage ? " · " + escapeHTML(item.stage) : ""}
+              ${item.date ? " · " + escapeHTML(item.date) : ""}
+            </span>
+          </div>
+
+          <div class="match-card-details">
+            Карта: <strong>${escapeHTML(item.map)}</strong><br>
+            Счёт: <strong>${escapeHTML(item.score)}</strong><br>
+            K/D/A:
+            <strong>${item.kills}/${item.deaths}/${item.assists}</strong><br>
+            Rating: <strong>${format(item.rating)}</strong>
+            ${item.mvp ? '<br><strong class="positive">MVP карты</strong>' : ""}
+          </div>
+        </div>
+      `).join("")
+    : '<div class="empty-state">У игрока пока нет карт с индивидуальной статистикой.</div>';
+
+  const kd = stats.kd.toFixed(2);
+  const totalKda = `${stats.kills}/${stats.deaths}/${stats.assists}`;
 
   content.innerHTML = `
+    <div class="profile-heading">VANGUARD / PLAYER PROFILE</div>
+
     <section class="profile-card">
-      <div class="profile-avatar">${initials}</div>
+      <div class="profile-avatar">${initials || "VT"}</div>
+
       <div>
-        <p class="profile-team">${player.team}</p>
-        <h1 class="profile-name">${nickname}</h1>
-        <span class="profile-status">${player.status}</span>
+        <p class="profile-team">${safeTeam}</p>
+        <h1 class="profile-name">${safeNick}</h1>
+        <span class="profile-status">${safeStatus}</span>
+      </div>
+    </section>
+
+    <section class="profile-section">
+      <h2>Карьерная статистика</h2>
+      <p class="profile-section-description">
+        Суммарные показатели игрока по всем официальным картам
+        Vanguard Esports, включая выступления за другие составы
+        и в качестве стенд-ина.
+      </p>
+
+      <div class="profile-stats">
+        <div class="stat-card">
+          <span>Официальные карты</span>
+          <strong>${stats.maps}</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>Убийства</span>
+          <strong>${stats.kills}</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>K/D</span>
+          <strong>${kd}</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>Rating</span>
+          <strong>${format(stats.rating)}</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>ADR</span>
+          <strong>${format(stats.adr, 1)}</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>KAST</span>
+          <strong>${stats.kast === null ? "—" : format(stats.kast, 1) + "%"}</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>HS%</span>
+          <strong>${stats.hs === null ? "—" : format(stats.hs, 1) + "%"}</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>MVP</span>
+          <strong>${stats.mvps}</strong>
+        </div>
       </div>
     </section>
 
     <section class="profile-section">
       <h2>Информация об игроке</h2>
+
       <div class="profile-info">
         <div class="info-item">
           <span class="info-label">Игровой никнейм</span>
-          <span class="info-value">${nickname}</span>
+          <span class="info-value">${safeNick}</span>
         </div>
+
         <div class="info-item">
-          <span class="info-label">Состав</span>
-          <span class="info-value">${player.team}</span>
+          <span class="info-label">Текущий состав</span>
+          <span class="info-value">${safeTeam}</span>
         </div>
+
         <div class="info-item">
           <span class="info-label">Статус</span>
-          <span class="info-value">${player.status}</span>
+          <span class="info-value">${safeStatus}</span>
         </div>
+
         <div class="info-item">
           <span class="info-label">Организация</span>
           <span class="info-value">Vanguard Esports</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Общий K/D/A</span>
+          <span class="info-value">${totalKda}</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Impact</span>
+          <span class="info-value">
+            ${stats.impact === null ? "—" : format(stats.impact, 1) + "%"}
+          </span>
         </div>
       </div>
     </section>
 
     <section class="profile-section">
-      <h2>Статистика</h2>
-      <p class="profile-note">
-        Индивидуальная статистика формируется на основе официальных матчей Vanguard Esports.
-        Тренировочные игры и скримы не учитываются.
+      <h2>История составов</h2>
+      <p class="profile-section-description">
+        Составы, за которые игрок выступал в официальных матчах.
       </p>
-      <a class="profile-action" href="statistics.html#${encodeURIComponent(nickname)}">
-        Открыть статистику →
-      </a>
+
+      <div class="history-list">
+        ${historyHTML}
+      </div>
     </section>
+
+    <section class="profile-section">
+      <h2>История выступлений</h2>
+      <p class="profile-section-description">
+        Индивидуальные показатели игрока на официальных картах.
+      </p>
+
+      <div class="history-matches">
+        ${matchHTML}
+      </div>
+    </section>
+
+    <p class="profile-note">
+      Статистика формируется автоматически из базы официальных матчей
+      Vanguard Esports. Технические результаты без сыгранной карты
+      не добавляют индивидуальные показатели. Практики и скримы
+      не учитываются.
+    </p>
+
+    <a class="profile-action" href="statistics.html">
+      ОБЩАЯ СТАТИСТИКА →
+    </a>
   `;
 }
+
+async function loadProfile() {
+  if (!player) {
+    showNotFound();
+    return;
+  }
+
+  try {
+    const response = await fetch("statistics-data.json?v=" + Date.now());
+
+    if (!response.ok) {
+      throw new Error("Не удалось загрузить базу статистики.");
+    }
+
+    const data = await response.json();
+
+    const matches = Array.isArray(data.matches)
+      ? data.matches
+      : [];
+
+    const stats = calculateStats(matches, nickname);
+
+    renderProfile(stats);
+
+    document.title = nickname + " — Vanguard Esports";
+
+  } catch (error) {
+    console.error("Profile error:", error);
+
+    content.innerHTML = `
+      <div class="not-found">
+        <h1>Ошибка загрузки</h1>
+        <p class="profile-note">
+          Не удалось получить статистику игрока.
+          Проверь файл statistics-data.json.
+        </p>
+        <a class="profile-action" href="players.html">ВСЕ ИГРОКИ</a>
+      </div>
+    `;
+  }
+}
+
+const menuToggle = document.getElementById("menuToggle");
+const navigation = document.getElementById("navigation");
+
+if (menuToggle && navigation) {
+  menuToggle.addEventListener("click", () => {
+    const open = navigation.classList.toggle("active");
+
+    menuToggle.classList.toggle("active", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+  });
+
+  navigation.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navigation.classList.remove("active");
+      menuToggle.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+loadProfile();
 </script>
 
 </body>
