@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Игроки и индивидуальная статистика Vanguard Esports.">
+  <title>Игроки — Vanguard Esports</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .players-page{padding:60px 0 100px}
+    .players-heading{margin-bottom:35px}
+    .players-heading h1{font-size:clamp(42px,8vw,76px);letter-spacing:-3px;line-height:1;margin:18px 0}
+    .players-heading p{color:#777;line-height:1.8;max-width:650px}
+    .players-tools{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0}
+    .players-search{flex:1;min-width:220px;padding:14px 16px;border:1px solid #ddd;background:#fff;font:inherit;outline:none}
+    .players-search:focus{border-color:#111}
+    .players-filter{padding:12px 15px;border:1px solid #ddd;background:#fff;font:inherit;cursor:pointer}
+    .players-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .player-card{border:1px solid #e5e5e5;padding:22px;background:#fff;min-width:0;transition:border-color .2s}
+    .player-card:hover{border-color:#999}
+    .player-card-top{display:flex;align-items:center;gap:14px}
+    .player-avatar{width:54px;height:54px;flex:0 0 54px;background:#111;color:#fff;display:grid;place-items:center;font-size:18px;font-weight:900;letter-spacing:-1px}
+    .player-name{font-size:19px;font-weight:900;overflow-wrap:anywhere}
+    .player-team{font-size:11px;color:#888;margin-top:5px}
+    .player-status{display:inline-block;margin-top:17px;padding:6px 9px;background:#f2f2f2;color:#555;font-size:9px;font-weight:800;letter-spacing:1px}
+    .player-card-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee;margin-top:18px;padding-top:14px}
+    .player-card-bottom span{font-size:10px;color:#888}
+    .player-card-bottom a{font-size:11px;font-weight:800}
+    .players-empty{display:none;padding:35px;border:1px solid #eee;color:#888;text-align:center}
+    .players-count{font-size:12px;color:#888;margin-bottom:15px}
+    @media(max-width:850px){.players-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.players-page{padding-top:40px}.players-grid{grid-template-columns:1fr}.players-tools{display:grid}.players-search,.players-filter{width:100%}}
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">VT</span>
+      <span class="logo-text">VANGUARD<small>ESPORTS</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="navigation" id="navigation">
+      <a href="index.html">Главная</a>
+      <a href="teams.html">Составы</a>
+      <a href="matches.html">Матчи</a>
+      <a href="statistics.html">Статистика</a>
+      <a href="players.html" class="active">Игроки</a>
+      <a href="news.html">Новости</a>
+      <a href="awards.html">Награды</a>
+      <a href="about.html">О нас</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container players-page">
+  <section class="players-heading">
+    <div class="section-label">VANGUARD / PLAYERS</div>
+    <h1>ИГРОКИ.</h1>
+    <p>
+      Игровой состав Vanguard Esports. Индивидуальные профили,
+      история выступлений и официальная статистика каждого игрока.
+    </p>
+  </section>
+
+  <div class="players-tools">
+    <input class="players-search" id="playerSearch" type="search" placeholder="Поиск игрока по никнейму..." aria-label="Поиск игрока">
+    <select class="players-filter" id="teamFilter" aria-label="Фильтр по составу">
+      <option value="all">Все составы</option>
+      <option value="Main">Vanguard Main</option>
+      <option value="Academy">Vanguard Academy</option>
+      <option value="Junior">Vanguard Junior</option>
+      <option value="United">Vanguard United</option>
+    </select>
+  </div>
+
+  <div class="players-count" id="playersCount"></div>
+  <section class="players-grid" id="playersGrid"></section>
+  <div class="players-empty" id="playersEmpty">Игроки не найдены.</div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 Vanguard Esports. Все права защищены.</span>
+      <span>MORE THAN A TEAM.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const players = [
+  {nick:"eerrrr",team:"Main",status:"Основной состав"},
+  {nick:"marszak",team:"Main",status:"Основной состав"},
+  {nick:"Bonus_0",team:"Main",status:"Основной состав"},
+  {nick:"Katanafire",team:"Main",status:"Капитан"},
+  {nick:"dansik1",team:"Main",status:"Основной состав"},
+  {nick:"Whyallmute",team:"Main",status:"Запасной"},
+  {nick:"R3vennnnn44",team:"Main",status:"Запасной"},
+
+  {nick:"l1nex",team:"Academy",status:"Капитан"},
+  {nick:"rodyaipoteka",team:"Academy",status:"Основной состав"},
+  {nick:"QweeZ",team:"Academy",status:"Основной состав"},
+  {nick:"LunariX",team:"Academy",status:"Основной состав"},
+  {nick:"ShArikS",team:"Academy",status:"Основной состав"},
+
+  {nick:"Sirovim",team:"Junior",status:"Основной состав"},
+  {nick:"Hhaakyyyuuu",team:"Junior",status:"Основной состав"},
+  {nick:"Marcelinex00",team:"Junior",status:"Основной состав"},
+  {nick:"dark3n",team:"Junior",status:"Основной состав"},
+
+  {nick:"Vanil4k",team:"United",status:"Капитан"},
+  {nick:"hardp0wer",team:"United",status:"Основной состав"},
+  {nick:"Hatr1",team:"United",status:"Основной состав"},
+  {nick:"Bloodik",team:"United",status:"Основной состав"},
+  {nick:"m1racle",team:"United",status:"Основной состав"},
+  {nick:"Sos1ska",team:"United",status:"Запасной"},
+  {nick:"todoroki",team:"United",status:"Запасной"}
+];
+
+const teamNames = {
+  Main:"Vanguard Main",
+  Academy:"Vanguard Academy",
+  Junior:"Vanguard Junior",
+  United:"Vanguard United"
+};
+
+const grid = document.getElementById("playersGrid");
+const search = document.getElementById("playerSearch");
+const filter = document.getElementById("teamFilter");
+const count = document.getElementById("playersCount");
+const empty = document.getElementById("playersEmpty");
+
+function initials(nick){
+  return nick.replace(/[^a-zA-Z0-9]/g,"").slice(0,2).toUpperCase() || "VT";
+}
+
+function renderPlayers(){
+  const query = search.value.trim().toLowerCase();
+  const team = filter.value;
+
+  const filtered = players.filter(player =>
+    player.nick.toLowerCase().includes(query) &&
+    (team === "all" || player.team === team)
+  );
+
+  count.textContent = "НАЙДЕНО ИГРОКОВ: " + filtered.length;
+  empty.style.display = filtered.length ? "none" : "block";
+
+  grid.innerHTML = filtered.map(player => `
+    <article class="player-card">
+      <div class="player-card-top">
+        <div class="player-avatar">${initials(player.nick)}</div>
+        <div>
+          <div class="player-name">${player.nick}</div>
+          <div class="player-team">${teamNames[player.team]}</div>
+        </div>
+      </div>
+      <span class="player-status">${player.status}</span>
+      <div class="player-card-bottom">
+        <span>Профиль игрока</span>
+        <a href="player.html?id=${encodeURIComponent(player.nick)}">ОТКРЫТЬ →</a>
+      </div>
+    </article>
+  `).join("");
+}
+
+search.addEventListener("input",renderPlayers);
+filter.addEventListener("change",renderPlayers);
+renderPlayers();
+
+const menuToggle = document.getElementById("menuToggle");
+const navigation = document.getElementById("navigation");
+
+if(menuToggle && navigation){
+  menuToggle.addEventListener("click",()=>{
+    const open = navigation.classList.toggle("open");
+    menuToggle.classList.toggle("active",open);
+    menuToggle.setAttribute("aria-expanded",String(open));
+  });
+}
+</script>
+
+</body>
+</html>
