@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Официальные новости Vanguard Esports.">
+  <meta name="description" content="Официальные новости, объявления и события Vanguard Esports.">
   <title>Новости — Vanguard Esports</title>
   <link rel="stylesheet" href="style.css">
 
@@ -25,7 +25,8 @@
     .news-hero p {
       color: #777;
       font-size: 19px;
-      max-width: 550px;
+      line-height: 1.7;
+      max-width: 600px;
     }
 
     .news-section {
@@ -41,7 +42,7 @@
     .news-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 28px;
+      gap: 25px;
     }
 
     .news-card {
@@ -62,6 +63,9 @@
       min-height: 340px;
       overflow: hidden;
       background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .news-card-image img {
@@ -115,10 +119,41 @@
       color: #111;
       font-size: 12px;
       font-weight: 800;
+      text-decoration: none;
+      transition: .2s ease;
+    }
+
+    .news-card .text-link:hover {
+      opacity: .55;
+    }
+
+    .website-visual {
+      width: 100%;
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: #fff;
+      background: #111;
+      text-align: center;
+    }
+
+    .website-visual strong {
+      font-size: clamp(48px, 8vw, 85px);
+      font-weight: 900;
+      letter-spacing: 5px;
+    }
+
+    .website-visual span {
+      font-size: 11px;
+      letter-spacing: 5px;
+      color: #aaa;
+      margin-top: 12px;
     }
 
     .news-empty {
-      margin-top: 35px;
+      margin-top: 40px;
       padding: 45px 25px;
       border: 1px solid #e5e5e5;
       background: #fafafa;
@@ -144,6 +179,22 @@
       margin: 0 auto;
     }
 
+    .news-footer-link {
+      margin-top: 35px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .news-footer-link a {
+      color: #111;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #111;
+      padding-bottom: 7px;
+    }
+
     @media (max-width: 760px) {
       .news-hero {
         padding: 65px 0 45px;
@@ -161,17 +212,29 @@
         grid-template-columns: 1fr;
       }
 
-      .news-card-image {
-        min-height: 210px;
+      .news-card-image,
+      .website-visual {
+        min-height: 220px;
       }
 
       .news-card-image img {
-        min-height: 210px;
+        min-height: 220px;
         max-height: 300px;
       }
 
       .news-card-content {
         padding: 27px;
+      }
+
+      .news-empty {
+        padding: 35px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .news-card,
+      .news-card .text-link {
+        transition: none;
       }
     }
   </style>
@@ -189,7 +252,9 @@
     </a>
 
     <button class="menu-toggle" id="menuToggle"
-      aria-label="Открыть меню">
+      aria-label="Открыть меню"
+      aria-expanded="false"
+      aria-controls="navigation">
       <span></span><span></span><span></span>
     </button>
 
@@ -197,6 +262,8 @@
       <a href="index.html">Главная</a>
       <a href="teams.html">Составы</a>
       <a href="matches.html">Матчи</a>
+      <a href="statistics.html">Статистика</a>
+      <a href="players.html">Игроки</a>
       <a href="news.html" class="active" aria-current="page">Новости</a>
       <a href="awards.html">Награды</a>
       <a href="about.html">О нас</a>
@@ -212,8 +279,8 @@
       <div class="section-label">VANGUARD MEDIA</div>
       <h1>Новости</h1>
       <p>
-        Официальные объявления, события и новости
-        организации Vanguard Esports.
+        Официальные объявления, события, достижения
+        и новости организации Vanguard Esports.
       </p>
     </div>
   </section>
@@ -226,13 +293,12 @@
 
       <div class="news-grid">
 
-        <!-- HLTV TIER 6 -->
-
         <article class="news-card">
           <div class="news-card-image">
             <img
               src="hltv-tier6-vanguard.png"
-              alt="Vanguard Esports — HLTV Tier 6">
+              alt="Vanguard Esports — HLTV Tier 6"
+              loading="lazy">
           </div>
 
           <div class="news-card-content">
@@ -262,22 +328,11 @@
           </div>
         </article>
 
-        <!-- WEBSITE LAUNCH -->
-
         <article class="news-card">
           <div class="news-card-image">
-            <div style="
-              width:100%;
-              height:100%;
-              min-height:340px;
-              display:flex;
-              align-items:center;
-              justify-content:center;
-              color:#fff;
-              font-size:clamp(40px,7vw,75px);
-              font-weight:900;
-              letter-spacing:5px;">
-              VT / 01
+            <div class="website-visual">
+              <strong>VT / 01</strong>
+              <span>MORE THAN A TEAM</span>
             </div>
           </div>
 
@@ -319,6 +374,10 @@
         </p>
       </div>
 
+      <div class="news-footer-link">
+        <a href="matches.html">СМОТРЕТЬ РЕЗУЛЬТАТЫ МАТЧЕЙ →</a>
+      </div>
+
     </div>
   </section>
 
@@ -353,14 +412,16 @@
   const navigation = document.getElementById('navigation');
 
   menuToggle.addEventListener('click', () => {
-    navigation.classList.toggle('open');
-    menuToggle.classList.toggle('active');
+    const isOpen = navigation.classList.toggle('open');
+    menuToggle.classList.toggle('active', isOpen);
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
   });
 
   navigation.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       navigation.classList.remove('open');
       menuToggle.classList.remove('active');
+      menuToggle.setAttribute('aria-expanded', 'false');
     });
   });
 </script>
