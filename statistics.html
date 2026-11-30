@@ -974,13 +974,13 @@ const navigation = document.getElementById("navigation");
 if (menuToggle && navigation) {
   menuToggle.addEventListener("click", () => {
     menuToggle.classList.toggle("active");
-    navigation.classList.toggle("active");
+    navigation.classList.toggle("open");
   });
 
   navigation.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
       menuToggle.classList.remove("active");
-      navigation.classList.remove("active");
+      navigation.classList.remove("open");
     });
   });
 }
