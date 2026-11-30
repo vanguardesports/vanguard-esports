@@ -5,129 +5,122 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Индивидуальная и командная статистика игроков Vanguard Esports по Counter-Strike 2.">
   <title>Статистика — Vanguard Esports</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .statistics-page { padding: 55px 0 90px; }
-    .statistics-intro { max-width: 760px; margin-bottom: 38px; }
-    .statistics-intro p { color: #777; line-height: 1.8; margin-top: 15px; }
-    .statistics-controls {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 14px; margin: 30px 0;
+    .stats-page { max-width: 1200px; margin: 45px auto; padding: 0 20px 60px; }
+    .stats-intro { margin-bottom: 30px; }
+    .stats-intro h1 { font-size: 36px; margin: 0 0 10px; }
+    .stats-intro p { color: #777; line-height: 1.6; }
+    .stats-summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 25px 0 35px;
     }
-    .statistics-field {
-      display: flex; flex-direction: column; gap: 9px;
-    }
-    .statistics-field label {
-      font-size: 11px; font-weight: 800;
-      letter-spacing: 1.5px; color: #777;
-    }
-    .statistics-field select {
-      width: 100%; min-height: 52px; padding: 0 14px;
-      border: 1px solid #ddd; background: #fff;
-      color: #111; font-size: 14px; font-weight: 700;
-      border-radius: 4px;
-    }
-    .player-heading {
-      padding: 28px 0 22px;
-      border-bottom: 1px solid #ddd;
-      display: flex; justify-content: space-between;
-      align-items: end; gap: 20px; flex-wrap: wrap;
-    }
-    .player-heading h2 {
-      font-size: clamp(30px, 5vw, 48px);
-      line-height: 1.1; letter-spacing: -2px;
-    }
-    .player-heading p { color: #888; font-size: 12px; margin-top: 8px; }
-    .player-status {
-      padding: 7px 10px; background: #f1f1f1;
-      color: #555; font-size: 10px; font-weight: 800;
-      letter-spacing: 1px; text-transform: uppercase;
-    }
-    .stats-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      gap: 12px; margin: 24px 0 45px;
-    }
-    .stats-card {
-      padding: 22px; border: 1px solid #e6e6e6;
-      background: #fff; min-height: 112px;
-    }
-    .stats-card strong {
-      display: block; font-size: 30px;
-      line-height: 1.2; font-weight: 900;
-    }
-    .stats-card span {
-      display: block; margin-top: 9px;
-      color: #888; font-size: 10px;
-      font-weight: 800; letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-    .statistics-section { margin-top: 45px; }
-    .statistics-section h3 {
-      font-size: 21px; margin-bottom: 18px;
-    }
-    .statistics-table-wrap {
-      width: 100%; overflow-x: auto;
+    .summary-card {
       border: 1px solid #e7e7e7;
+      border-radius: 12px;
+      padding: 20px;
+      background: white;
     }
-    .statistics-table {
-      width: 100%; min-width: 620px;
-      border-collapse: collapse; background: #fff;
-      text-align: left;
+    .summary-card span { display: block; color: #888; font-size: 12px; margin-bottom: 9px; }
+    .summary-card strong { font-size: 27px; }
+    .stats-controls {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 12px;
+      margin: 20px 0;
     }
-    .statistics-table th,
-    .statistics-table td {
-      padding: 15px 13px;
+    .stats-controls input, .stats-controls select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 13px 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: white;
+      color: #111;
+      font-size: 14px;
+    }
+    .stats-section { margin-top: 35px; }
+    .stats-section h2 { font-size: 23px; margin-bottom: 17px; }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #e8e8e8;
+      border-radius: 12px;
+      background: white;
+    }
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 13px;
+    }
+    .stats-table th, .stats-table td {
+      padding: 14px 13px;
       border-bottom: 1px solid #eee;
-      font-size: 12px; white-space: nowrap;
+      text-align: left;
+      white-space: nowrap;
     }
-    .statistics-table th {
-      color: #888; font-size: 10px;
-      letter-spacing: 1px; text-transform: uppercase;
+    .stats-table th {
+      color: #888;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
       background: #fafafa;
     }
-    .statistics-table td strong { font-weight: 800; }
-    .statistics-empty {
-      padding: 35px 24px; border: 1px solid #e7e7e7;
-      background: #fafafa; color: #777;
-      font-size: 14px; line-height: 1.8;
+    .stats-table tr:last-child td { border-bottom: 0; }
+    .stats-table td:first-child { font-weight: 800; }
+    .player-link { color: #111; text-decoration: none; font-weight: 800; }
+    .player-link:hover { text-decoration: underline; }
+    .stat-muted { color: #999; }
+    .positive { color: #16834b; font-weight: 800; }
+    .negative { color: #b33a3a; font-weight: 800; }
+    .map-card {
+      border: 1px solid #e7e7e7;
+      border-radius: 12px;
+      padding: 19px;
+      margin-bottom: 12px;
+      background: white;
     }
-    .statistics-note {
-      color: #999; font-size: 11px;
-      line-height: 1.7; margin-top: 14px;
+    .map-card-head {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
     }
-    .standin-label {
-      display: inline-block; margin-left: 6px;
-      padding: 3px 5px; background: #eee;
-      color: #666; font-size: 9px; font-weight: 800;
+    .map-card-head strong { font-size: 16px; }
+    .map-card-head span { color: #777; font-size: 13px; }
+    .map-card p { color: #777; font-size: 13px; margin: 5px 0; }
+    .map-card a { color: #111; text-decoration: none; }
+    .map-card a:hover { text-decoration: underline; }
+    .empty-state, .loading-state {
+      padding: 35px 20px;
+      text-align: center;
+      color: #888;
+      border: 1px solid #eee;
+      border-radius: 12px;
     }
+    .disclaimer { color: #888; font-size: 12px; line-height: 1.6; margin-top: 20px; }
     @media (max-width: 700px) {
-      .statistics-page { padding-top: 35px; }
-      .statistics-controls { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-      .stats-card { padding: 16px; min-height: 95px; }
-      .stats-card strong { font-size: 25px; }
-      .player-heading h2 { font-size: 34px; }
+      .stats-summary { grid-template-columns: repeat(2, 1fr); }
+      .stats-controls { grid-template-columns: 1fr; }
+      .stats-intro h1 { font-size: 29px; }
     }
   </style>
 </head>
 <body>
 
-<header class="header">
+<header class="site-header">
   <div class="container header-inner">
-    <a href="index.html" class="logo">
-      <span class="logo-mark">VT</span>
-      <span class="logo-text">VANGUARD<small>ESPORTS</small></span>
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <nav class="navigation" id="navigation">
+    <a class="logo" href="index.html">VT<span>.</span></a>
+    <nav class="main-nav">
       <a href="index.html">Главная</a>
       <a href="teams.html">Составы</a>
       <a href="matches.html">Матчи</a>
-      <a href="statistics.html" class="active" aria-current="page">Статистика</a>
+      <a href="statistics.html">Статистика</a>
+      <a href="players.html">Игроки</a>
       <a href="news.html">Новости</a>
       <a href="awards.html">Награды</a>
       <a href="about.html">О нас</a>
@@ -136,254 +129,282 @@
   </div>
 </header>
 
-<main class="container statistics-page">
+<main class="stats-page">
+  <div class="stats-intro">
+    <h1>СТАТИСТИКА</h1>
+    <p>Официальная статистика игроков и составов Vanguard Esports по Counter-Strike 2.</p>
+  </div>
 
-  <section class="statistics-intro">
-    <div class="eyebrow">Vanguard Esports / Performance</div>
-    <h1>Статистика игроков</h1>
-    <p>
-      Индивидуальные показатели игроков Vanguard Esports,
-      результаты на отдельных картах и история выступлений
-      в официальных матчах организации.
+  <div id="stats-summary" class="stats-summary">
+    <div class="loading-state">Загрузка...</div>
+  </div>
+
+  <section class="stats-section">
+    <h2>Индивидуальная статистика</h2>
+    <div class="stats-controls">
+      <input id="player-search" type="search" placeholder="Поиск игрока по никнейму...">
+      <select id="team-filter">
+        <option value="all">Все составы и игроки</option>
+        <option value="Vanguard Main (X Academy)">Vanguard Main (X Academy)</option>
+        <option value="Vanguard Academy">Vanguard Academy</option>
+        <option value="Vanguard Junior">Vanguard Junior</option>
+        <option value="Vanguard United">Vanguard United</option>
+      </select>
+    </div>
+    <div id="players-table" class="table-wrap">
+      <div class="loading-state">Загружаем статистику игроков...</div>
+    </div>
+    <p class="disclaimer">
+      В таблице учитываются только карты с доступной индивидуальной статистикой.
+      Технические результаты без сыгранной карты не добавляют игрокам показатели.
+      Личная статистика сохраняется при переходах между составами и выступлениях стенд-ином.
     </p>
   </section>
 
-  <div class="statistics-controls">
-    <div class="statistics-field">
-      <label for="rosterSelect">ВЫБЕРИ СОСТАВ</label>
-      <select id="rosterSelect">
-        <option value="Main">Vanguard Main</option>
-        <option value="Academy" selected>Vanguard Academy</option>
-        <option value="Junior">Vanguard Junior</option>
-        <option value="United">Vanguard United</option>
-      </select>
-    </div>
-
-    <div class="statistics-field">
-      <label for="playerSelect">ВЫБЕРИ ИГРОКА</label>
-      <select id="playerSelect">
-        <option value="">Выбери игрока</option>
-      </select>
-    </div>
-  </div>
-
-  <section id="playerPanel">
-    <div class="statistics-empty">
-      Загружаем статистику Vanguard Esports...
+  <section class="stats-section">
+    <h2>Официальные матчи и карты</h2>
+    <div id="maps-list">
+      <div class="loading-state">Загрузка матчей...</div>
     </div>
   </section>
-
 </main>
 
-<footer class="footer">
-  <div class="container footer-main">
-    <div>
-      <a href="index.html" class="logo">
-        <span class="logo-mark">VT</span>
-        <span class="logo-text">VANGUARD<small>ESPORTS</small></span>
-      </a>
-      <p>Независимая киберспортивная организация по Counter-Strike 2. More Than A Team.</p>
-    </div>
-    <div>
-      <div class="footer-title">NAVIGATION</div>
-      <div class="footer-links">
-        <a href="teams.html">Составы</a>
-        <a href="matches.html">Матчи</a>
-        <a href="statistics.html">Статистика</a>
-        <a href="news.html">Новости</a>
-      </div>
-    </div>
-    <div>
-      <div class="footer-title">ORGANIZATION</div>
-      <div class="footer-links">
-        <a href="awards.html">Награды</a>
-        <a href="about.html">О нас</a>
-        <a href="contacts.html">Контакты</a>
-      </div>
-    </div>
-  </div>
-  <div class="container footer-bottom">
-    <span>© 2026 Vanguard Esports. Все права защищены.</span>
-    <span>MORE THAN A TEAM.</span>
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2026 Vanguard Esports. More Than A Team.</p>
   </div>
 </footer>
 
 <script>
-  const rosterSelect = document.getElementById("rosterSelect");
-  const playerSelect = document.getElementById("playerSelect");
-  const playerPanel = document.getElementById("playerPanel");
+let allPlayers = [];
+let allMatches = [];
 
-  let statisticsData = null;
+const currentRosters = {
+  "Vanguard Main (X Academy)": ["eerrrr", "marszak", "Bonus_0", "Katanafire", "dansik1", "Whyallmute", "R3vennnnn44"],
+  "Vanguard Academy": ["l1nex", "rodyaipoteka", "QweeZ", "LunariX", "ShArikS"],
+  "Vanguard Junior": ["Sirovim", "Hhaakyyyuuu", "Marcelinex00", "dark3n"],
+  "Vanguard United": ["Vanil4k", "hardp0wer", "Hatr1", "Bloodik", "m1racle", "Sos1ska", "todoroki"]
+};
 
-  async function loadStatistics() {
-    try {
-      const response = await fetch("statistics-data.json");
-      if (!response.ok) throw new Error("Не удалось загрузить файл");
-      statisticsData = await response.json();
-      updatePlayers();
-    } catch (error) {
-      playerPanel.innerHTML = `
-        <div class="statistics-empty">
-          Не удалось загрузить статистику. Проверь, что файл
-          <strong>statistics-data.json</strong> находится в корне репозитория.
-        </div>`;
-    }
+function safeNumber(value) {
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+function formatNumber(value, digits = 2) {
+  return value === null ? "—" : value.toFixed(digits);
+}
+
+function getPlayerRoster(nickname) {
+  for (const [team, players] of Object.entries(currentRosters)) {
+    if (players.includes(nickname)) return team;
   }
+  return "Исторический участник";
+}
 
-  function updatePlayers() {
-    const rosterKey = rosterSelect.value;
-    const roster = statisticsData.rosters[rosterKey];
-    const matches = statisticsData.matches.filter(match => match.roster === rosterKey);
+function buildPlayerStats(matches) {
+  const players = {};
 
-    const names = new Set(roster.players || []);
-    matches.forEach(match => match.players.forEach(player => names.add(player.nickname)));
+  matches.forEach(match => {
+    (match.maps || []).forEach(map => {
+      (map.players || []).forEach(row => {
+        const name = row.nickname;
+        if (!players[name]) {
+          players[name] = {
+            nickname: name,
+            kills: 0,
+            deaths: 0,
+            assists: 0,
+            maps: 0,
+            ratingSum: 0,
+            ratingCount: 0,
+            adrSum: 0,
+            adrCount: 0,
+            kastSum: 0,
+            kastCount: 0,
+            hsSum: 0,
+            hsCount: 0,
+            impactSum: 0,
+            impactCount: 0,
+            mvps: 0,
+            teams: new Set()
+          };
+        }
 
-    playerSelect.innerHTML = "";
+        const p = players[name];
+        p.kills += safeNumber(row.kills) ?? 0;
+        p.deaths += safeNumber(row.deaths) ?? 0;
+        p.assists += safeNumber(row.assists) ?? 0;
+        p.maps += 1;
+        p.teams.add(match.team);
 
-    if (names.size === 0) {
-      playerSelect.innerHTML = '<option value="">Нет игроков с опубликованной статистикой</option>';
-      renderEmpty(roster.name);
-      return;
-    }
+        const fields = [
+          ["rating", "ratingSum", "ratingCount"],
+          ["adr", "adrSum", "adrCount"],
+          ["kast", "kastSum", "kastCount"],
+          ["hs", "hsSum", "hsCount"],
+          ["impact", "impactSum", "impactCount"]
+        ];
 
-    [...names].forEach(name => {
-      const option = document.createElement("option");
-      option.value = name;
-      option.textContent = name;
-      playerSelect.appendChild(option);
-    });
+        fields.forEach(([field, sum, count]) => {
+          const value = safeNumber(row[field]);
+          if (value !== null) {
+            p[sum] += value;
+            p[count] += 1;
+          }
+        });
 
-    renderPlayer();
-  }
-
-  function renderEmpty(rosterName) {
-    playerPanel.innerHTML = `
-      <div class="player-heading">
-        <div><h2>${rosterName}</h2><p>Индивидуальная статистика</p></div>
-        <span class="player-status">Данные собираются</span>
-      </div>
-      <div class="statistics-empty">
-        Для этого состава пока нет опубликованных индивидуальных показателей.
-        Статистика появится после добавления подтверждённых данных официальных матчей.
-      </div>`;
-  }
-
-  function renderPlayer() {
-    const rosterKey = rosterSelect.value;
-    const roster = statisticsData.rosters[rosterKey];
-    const nickname = playerSelect.value;
-
-    if (!nickname) {
-      renderEmpty(roster.name);
-      return;
-    }
-
-    const playerMaps = [];
-
-    statisticsData.matches
-      .filter(match => match.roster === rosterKey)
-      .forEach(match => {
-        const player = match.players.find(item => item.nickname === nickname);
-        if (player) playerMaps.push({ ...player, match });
+        if (map.mvp === name) p.mvps += 1;
       });
-
-    if (playerMaps.length === 0) {
-      playerPanel.innerHTML = `
-        <div class="player-heading">
-          <div><h2>${nickname}</h2><p>${roster.name}</p></div>
-          <span class="player-status">Нет данных</span>
-        </div>
-        <div class="statistics-empty">
-          Для этого игрока пока нет опубликованной статистики официальных карт.
-        </div>`;
-      return;
-    }
-
-    const totals = playerMaps.reduce((sum, item) => {
-      sum.kills += item.kills;
-      sum.deaths += item.deaths;
-      sum.assists += item.assists;
-      sum.adr += item.adr;
-      sum.hs += item.headshotPercent;
-      return sum;
-    }, { kills: 0, deaths: 0, assists: 0, adr: 0, hs: 0 });
-
-    const kd = totals.deaths ? (totals.kills / totals.deaths).toFixed(2) : totals.kills.toFixed(2);
-    const averageAdr = (totals.adr / playerMaps.length).toFixed(1);
-    const averageHs = (totals.hs / playerMaps.length).toFixed(1);
-    const isCurrent = roster.players.includes(nickname);
-
-    const rows = playerMaps.map(item => `
-      <tr>
-        <td><strong>${item.match.map}</strong></td>
-        <td>${item.match.tournament}</td>
-        <td>${item.kills}/${item.deaths}/${item.assists}</td>
-        <td>${item.adr}</td>
-        <td>${item.headshotPercent}%</td>
-        <td>${item.match.opponent}</td>
-      </tr>
-    `).join("");
-
-    playerPanel.innerHTML = `
-      <div class="player-heading">
-        <div>
-          <h2>${nickname}</h2>
-          <p>${roster.name} · ${isCurrent ? "Игрок состава" : "Участник матча / стендин"}</p>
-        </div>
-        <span class="player-status">${isCurrent ? "Roster player" : "Match participant"}</span>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stats-card"><strong>${kd}</strong><span>K/D</span></div>
-        <div class="stats-card"><strong>${averageAdr}</strong><span>Средний ADR</span></div>
-        <div class="stats-card"><strong>${averageHs}%</strong><span>Средний HS</span></div>
-        <div class="stats-card"><strong>${playerMaps.length}</strong><span>Карт с данными</span></div>
-        <div class="stats-card"><strong>${totals.kills}</strong><span>Убийства</span></div>
-        <div class="stats-card"><strong>${totals.deaths}</strong><span>Смерти</span></div>
-        <div class="stats-card"><strong>${totals.assists}</strong><span>Ассисты</span></div>
-        <div class="stats-card"><strong>${totals.kills + totals.assists}</strong><span>K + A</span></div>
-      </div>
-
-      <section class="statistics-section">
-        <h3>История выступлений</h3>
-        <div class="statistics-table-wrap">
-          <table class="statistics-table">
-            <thead>
-              <tr>
-                <th>Карта</th>
-                <th>Турнир</th>
-                <th>K / D / A</th>
-                <th>ADR</th>
-                <th>HS</th>
-                <th>Соперник</th>
-              </tr>
-            </thead>
-            <tbody>${rows}</tbody>
-          </table>
-        </div>
-        <p class="statistics-note">
-          Показатели рассчитаны по картам, для которых загружены подтверждённые данные.
-          K/D — отношение убийств к смертям. ADR и HS — средние значения по доступным картам.
-          Рейтинг, KAST и MVP будут добавлены после получения соответствующей статистики.
-        </p>
-      </section>`;
-  }
-
-  rosterSelect.addEventListener("change", updatePlayers);
-  playerSelect.addEventListener("change", renderPlayer);
-
-  const menuToggle = document.getElementById("menuToggle");
-  const navigation = document.getElementById("navigation");
-
-  if (menuToggle && navigation) {
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navigation.classList.toggle("open");
-      menuToggle.classList.toggle("active", isOpen);
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
+  });
+
+  return Object.values(players).map(p => ({
+    ...p,
+    kd: p.deaths === 0 ? p.kills : p.kills / p.deaths,
+    avgRating: p.ratingCount ? p.ratingSum / p.ratingCount : null,
+    avgAdr: p.adrCount ? p.adrSum / p.adrCount : null,
+    avgKast: p.kastCount ? p.kastSum / p.kastCount : null,
+    avgHs: p.hsCount ? p.hsSum / p.hsCount : null,
+    avgImpact: p.impactCount ? p.impactSum / p.impactCount : null
+  })).sort((a, b) => {
+    if (b.kills !== a.kills) return b.kills - a.kills;
+    return a.nickname.localeCompare(b.nickname);
+  });
+}
+
+function renderSummary() {
+  const mapCount = allMatches.reduce((total, match) => {
+    return total + (match.maps || []).filter(map => !map.technical).length;
+  }, 0);
+
+  const seriesCount = allMatches.length;
+  const playerCount = allPlayers.length;
+
+  const kills = allPlayers.reduce((sum, p) => sum + p.kills, 0);
+
+  document.getElementById("stats-summary").innerHTML = `
+    <div class="summary-card"><span>Игроков со статистикой</span><strong>${playerCount}</strong></div>
+    <div class="summary-card"><span>Официальных серий</span><strong>${seriesCount}</strong></div>
+    <div class="summary-card"><span>Сыгранных карт</span><strong>${mapCount}</strong></div>
+    <div class="summary-card"><span>Всего убийств</span><strong>${kills}</strong></div>
+  `;
+}
+
+function renderPlayers() {
+  const search = document.getElementById("player-search").value.trim().toLowerCase();
+  const team = document.getElementById("team-filter").value;
+
+  const filtered = allPlayers.filter(p => {
+    const matchesSearch = p.nickname.toLowerCase().includes(search);
+    const matchesTeam = team === "all" ||
+      getPlayerRoster(p.nickname) === team ||
+      p.teams.has(team);
+    return matchesSearch && matchesTeam;
+  });
+
+  if (!filtered.length) {
+    document.getElementById("players-table").innerHTML =
+      '<div class="empty-state">Игроки с такой статистикой не найдены.</div>';
+    return;
   }
 
-  loadStatistics();
+  const rows = filtered.map(p => {
+    const ratio = p.deaths ? (p.kills / p.deaths).toFixed(2) : p.kills.toFixed(2);
+    return `
+      <tr>
+        <td><a class="player-link" href="player.html?id=${encodeURIComponent(p.nickname)}">${p.nickname}</a></td>
+        <td>${getPlayerRoster(p.nickname)}</td>
+        <td>${p.maps}</td>
+        <td>${p.kills}</td>
+        <td>${p.deaths}</td>
+        <td>${p.assists}</td>
+        <td>${ratio}</td>
+        <td>${formatNumber(p.avgRating)}</td>
+        <td>${formatNumber(p.avgAdr, 1)}</td>
+        <td>${p.mvps}</td>
+      </tr>
+    `;
+  }).join("");
+
+  document.getElementById("players-table").innerHTML = `
+    <table class="stats-table">
+      <thead>
+        <tr>
+          <th>Игрок</th>
+          <th>Текущий состав</th>
+          <th>Карты</th>
+          <th>K</th>
+          <th>D</th>
+          <th>A</th>
+          <th>K/D</th>
+          <th>Rating</th>
+          <th>ADR</th>
+          <th>MVP</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+}
+
+function renderMaps() {
+  const html = [];
+
+  allMatches.slice().reverse().forEach(match => {
+    (match.maps || []).slice().reverse().forEach(map => {
+      const resultClass = map.result === "win" ? "positive" : "negative";
+      const resultText = map.result === "win" ? "Победа" : "Поражение";
+      const technicalText = map.technical ? " · Технический результат" : "";
+
+      html.push(`
+        <div class="map-card">
+          <div class="map-card-head">
+            <strong>${match.team} — ${match.opponent}</strong>
+            <span>${match.tournament} · ${match.stage || ""}</span>
+          </div>
+          <p>
+            <strong>${map.name}</strong> · ${map.score}
+            <span class="${resultClass}">${resultText}</span>${technicalText}
+          </p>
+          <p>Серия: ${match.series_result}</p>
+          ${map.mvp ? `<p>MVP карты: <a href="player.html?id=${encodeURIComponent(map.mvp)}"><strong>${map.mvp}</strong></a></p>` : ""}
+        </div>
+      `);
+    });
+  });
+
+  document.getElementById("maps-list").innerHTML = html.length
+    ? html.join("")
+    : '<div class="empty-state">Пока нет добавленных карт.</div>';
+}
+
+async function loadStatistics() {
+  try {
+    const response = await fetch("statistics-data.json?v=" + Date.now());
+    if (!response.ok) throw new Error("Не удалось загрузить базу статистики.");
+
+    const data = await response.json();
+    allMatches = Array.isArray(data.matches) ? data.matches : [];
+    allPlayers = buildPlayerStats(allMatches);
+
+    renderSummary();
+    renderPlayers();
+    renderMaps();
+  } catch (error) {
+    document.getElementById("stats-summary").innerHTML =
+      '<div class="empty-state">Не удалось загрузить статистику.</div>';
+    document.getElementById("players-table").innerHTML =
+      '<div class="empty-state">Проверь, что statistics-data.json находится в корне репозитория и содержит корректный JSON.</div>';
+    document.getElementById("maps-list").innerHTML =
+      '<div class="empty-state">Ошибка загрузки матчей.</div>';
+    console.error(error);
+  }
+}
+
+document.getElementById("player-search").addEventListener("input", renderPlayers);
+document.getElementById("team-filter").addEventListener("change", renderPlayers);
+
+loadStatistics();
 </script>
 
 </body>
