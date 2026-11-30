@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Профиль игрока — Vanguard Esports</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .profile-page {
+      max-width: 1100px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+    .profile-back {
+      display: inline-block;
+      margin-bottom: 25px;
+      color: #777;
+      text-decoration: none;
+    }
+    .profile-card {
+      border: 1px solid #e5e5e5;
+      border-radius: 16px;
+      padding: 35px;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      background: #fff;
+    }
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      min-width: 120px;
+      border-radius: 18px;
+      background: #111;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -3px;
+    }
+    .profile-name {
+      font-size: 38px;
+      font-weight: 900;
+      margin: 0 0 10px;
+      overflow-wrap: anywhere;
+    }
+    .profile-team {
+      color: #777;
+      margin: 0 0 15px;
+    }
+    .profile-status {
+      display: inline-block;
+      border: 1px solid #ddd;
+      border-radius: 30px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .profile-section {
+      margin-top: 35px;
+    }
+    .profile-section h2 {
+      font-size: 23px;
+      margin-bottom: 18px;
+    }
+    .profile-info {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .info-item {
+      border: 1px solid #e8e8e8;
+      border-radius: 12px;
+      padding: 18px;
+      background: #fff;
+    }
+    .info-label {
+      display: block;
+      color: #888;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .info-value {
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .profile-action {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 13px 20px;
+      background: #111;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 9px;
+      font-weight: 700;
+    }
+    .profile-note {
+      color: #777;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .not-found {
+      text-align: center;
+      padding: 70px 20px;
+    }
+    @media (max-width: 600px) {
+      .profile-card {
+        padding: 22px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .profile-name {
+        font-size: 29px;
+      }
+      .profile-info {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">VT<span>.</span></a>
+    <nav class="main-nav">
+      <a href="index.html">Главная</a>
+      <a href="teams.html">Составы</a>
+      <a href="matches.html">Матчи</a>
+      <a href="statistics.html">Статистика</a>
+      <a href="players.html">Игроки</a>
+      <a href="news.html">Новости</a>
+      <a href="awards.html">Награды</a>
+      <a href="about.html">О нас</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main class="profile-page">
+  <a class="profile-back" href="players.html">← Все игроки</a>
+  <div id="profile-content"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2026 Vanguard Esports. More Than A Team.</p>
+  </div>
+</footer>
+
+<script>
+const players = {
+  "eerrrr": { team: "Vanguard Main (X Academy)", status: "Основной состав" },
+  "marszak": { team: "Vanguard Main (X Academy)", status: "Основной состав" },
+  "Bonus_0": { team: "Vanguard Main (X Academy)", status: "Основной состав" },
+  "Katanafire": { team: "Vanguard Main (X Academy)", status: "Капитан" },
+  "dansik1": { team: "Vanguard Main (X Academy)", status: "Основной состав" },
+  "Whyallmute": { team: "Vanguard Main (X Academy)", status: "Запасной игрок" },
+  "R3vennnnn44": { team: "Vanguard Main (X Academy)", status: "Запасной игрок" },
+
+  "l1nex": { team: "Vanguard Academy", status: "Капитан" },
+  "rodyaipoteka": { team: "Vanguard Academy", status: "Основной состав" },
+  "QweeZ": { team: "Vanguard Academy", status: "Основной состав" },
+  "LunariX": { team: "Vanguard Academy", status: "Основной состав" },
+  "ShArikS": { team: "Vanguard Academy", status: "Основной состав" },
+
+  "Sirovim": { team: "Vanguard Junior", status: "Основной состав" },
+  "Hhaakyyyuuu": { team: "Vanguard Junior", status: "Основной состав" },
+  "Marcelinex00": { team: "Vanguard Junior", status: "Основной состав" },
+  "dark3n": { team: "Vanguard Junior", status: "Основной состав" },
+
+  "Vanil4k": { team: "Vanguard United", status: "Капитан" },
+  "hardp0wer": { team: "Vanguard United", status: "Основной состав" },
+  "Hatr1": { team: "Vanguard United", status: "Основной состав" },
+  "Bloodik": { team: "Vanguard United", status: "Основной состав" },
+  "m1racle": { team: "Vanguard United", status: "Основной состав" },
+  "Sos1ska": { team: "Vanguard United", status: "Запасной игрок" },
+  "todoroki": { team: "Vanguard United", status: "Запасной игрок" }
+};
+
+const nickname = new URLSearchParams(window.location.search).get("id");
+const player = nickname ? players[nickname] : null;
+const content = document.getElementById("profile-content");
+
+if (!player) {
+  content.innerHTML = `
+    <div class="not-found">
+      <h1>Игрок не найден</h1>
+      <p class="profile-note">Проверь ссылку или вернись к списку игроков.</p>
+      <a class="profile-action" href="players.html">Все игроки</a>
+    </div>
+  `;
+} else {
+  const initials = nickname.slice(0, 2).toUpperCase();
+
+  content.innerHTML = `
+    <section class="profile-card">
+      <div class="profile-avatar">${initials}</div>
+      <div>
+        <p class="profile-team">${player.team}</p>
+        <h1 class="profile-name">${nickname}</h1>
+        <span class="profile-status">${player.status}</span>
+      </div>
+    </section>
+
+    <section class="profile-section">
+      <h2>Информация об игроке</h2>
+      <div class="profile-info">
+        <div class="info-item">
+          <span class="info-label">Игровой никнейм</span>
+          <span class="info-value">${nickname}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Состав</span>
+          <span class="info-value">${player.team}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Статус</span>
+          <span class="info-value">${player.status}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Организация</span>
+          <span class="info-value">Vanguard Esports</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-section">
+      <h2>Статистика</h2>
+      <p class="profile-note">
+        Индивидуальная статистика формируется на основе официальных матчей Vanguard Esports.
+        Тренировочные игры и скримы не учитываются.
+      </p>
+      <a class="profile-action" href="statistics.html#${encodeURIComponent(nickname)}">
+        Открыть статистику →
+      </a>
+    </section>
+  `;
+}
+</script>
+
+</body>
+</html>
