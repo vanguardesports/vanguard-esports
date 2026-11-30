@@ -762,3 +762,598 @@ select:disabled {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* =========================================
+   VANGUARD — HOME PAGE FIX
+========================================= */
+
+.home-hero {
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.home-hero .hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 90px 0;
+}
+
+.hero-label,
+.hero-subtitle,
+.card-label,
+.card-link,
+.team-subtitle,
+.team-status {
+  display: block;
+}
+
+.hero-label {
+  margin-bottom: 25px;
+  color: #777;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.hero-mark {
+  width: 70px;
+  height: 70px;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  color: #fff;
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.home-hero h1 {
+  max-width: 100%;
+  font-size: clamp(42px, 8vw, 100px);
+  line-height: 1;
+  letter-spacing: -5px;
+  overflow-wrap: anywhere;
+}
+
+.hero-subtitle {
+  margin-top: 15px;
+  color: #777;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.home-hero .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 35px;
+}
+
+/* SECTION HEADINGS */
+
+.home-numbers .section-heading,
+.home-teams .section-heading,
+.home-results .section-heading,
+.home-sections .section-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 35px;
+}
+
+.home-numbers .section-heading h2,
+.home-teams .section-heading h2,
+.home-results .section-heading h2,
+.home-sections .section-heading h2 {
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+
+.home-numbers .section-heading p,
+.home-teams .section-heading p,
+.home-results .section-heading p,
+.home-sections .section-heading p {
+  max-width: 600px;
+  color: #777;
+}
+
+/* ORGANIZATION NUMBERS */
+
+.home-numbers .stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid #e5e5e5;
+}
+
+.home-numbers .stat-card {
+  min-width: 0;
+  padding: 30px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 0;
+  border-right: 1px solid #e5e5e5;
+}
+
+.home-numbers .stat-card:last-child {
+  border-right: 0;
+}
+
+.home-numbers .stat-card strong {
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.1;
+  font-weight: 900;
+}
+
+.home-numbers .stat-card span {
+  color: #777;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* HOME TEAMS */
+
+.home-teams {
+  background: #f5f5f5;
+}
+
+.home-teams .teams-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.home-teams .team-card {
+  min-width: 0;
+  min-height: 240px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: relative;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  text-decoration: none;
+  transition: .25s ease;
+}
+
+.home-teams .team-card:hover {
+  border-color: #111;
+  transform: translateY(-4px);
+}
+
+.home-teams .card-label {
+  margin-bottom: 22px;
+  color: #888;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.home-teams .team-card h3 {
+  margin-bottom: 5px;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.home-teams .team-subtitle {
+  margin-bottom: 12px;
+  color: #777;
+  font-size: 12px;
+}
+
+.home-teams .team-card p {
+  margin-top: 12px;
+  color: #666;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.home-teams .card-link {
+  margin-top: auto;
+  padding-top: 22px;
+  color: #111;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.home-teams .team-status {
+  margin-top: 10px;
+  color: #777;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.section-more {
+  margin-top: 30px;
+}
+
+/* HOME MATCH RESULTS */
+
+.home-results .matches-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.home-results .match {
+  width: 100%;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  border: 1px solid #e5e5e5;
+  background: #fff;
+}
+
+.home-results .match-info {
+  min-width: 0;
+  margin: 0;
+}
+
+.home-results .match-tournament {
+  display: block;
+  margin-bottom: 10px;
+  color: #888;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.home-results .match-info h3 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.home-results .match-info h3 span {
+  color: #999;
+  padding: 0 5px;
+}
+
+.home-results .match-info p {
+  margin-top: 7px;
+  color: #777;
+  font-size: 12px;
+}
+
+.home-results .match-result {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  text-align: right;
+}
+
+.home-results .match-result strong {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.home-results .match-result span {
+  color: #777;
+  font-size: 11px;
+}
+
+/* ACHIEVEMENT */
+
+.home-achievement .achievement {
+  display: block;
+  border: 0;
+}
+
+.home-achievement .achievement-content {
+  min-height: 380px;
+  padding: 45px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 15px;
+  background: #111;
+  color: #fff;
+}
+
+.home-achievement .achievement-content .section-label {
+  color: #aaa;
+}
+
+.home-achievement .achievement-content h2 {
+  max-width: 650px;
+  margin: 0;
+  color: #fff;
+}
+
+.home-achievement .achievement-content p {
+  max-width: 650px;
+  color: #aaa;
+}
+
+.home-achievement .achievement-content .achievement-title {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.home-achievement .achievement-content .btn {
+  margin-top: 10px;
+}
+
+/* QUICK LINKS */
+
+.home-sections .quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.home-sections .quick-card {
+  min-width: 0;
+  min-height: 175px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid #e5e5e5;
+  background: #fff;
+  text-decoration: none;
+  transition: .25s ease;
+}
+
+.home-sections .quick-card:hover {
+  border-color: #111;
+  transform: translateY(-3px);
+}
+
+.home-sections .quick-card h3 {
+  font-size: 22px;
+}
+
+.home-sections .quick-card p {
+  margin-top: 9px;
+  color: #777;
+  font-size: 13px;
+}
+
+.home-sections .quick-card span {
+  margin-top: auto;
+  padding-top: 20px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* HOME ABOUT */
+
+.home-about {
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.home-about h2 {
+  font-size: clamp(38px, 7vw, 72px);
+  line-height: 1;
+  letter-spacing: -3px;
+}
+
+.home-about p {
+  max-width: 700px;
+  color: #666;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   VANGUARD — ABOUT PAGE FIX
+========================================= */
+
+.about-hero .container,
+.about-section .container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.about-hero h1 {
+  display: block;
+  max-width: 900px;
+  margin: 22px 0;
+  font-size: clamp(44px, 8vw, 86px);
+  line-height: 1;
+  letter-spacing: -4px;
+}
+
+.about-hero p {
+  max-width: 680px;
+  color: #666;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.about-section h2 {
+  display: block;
+  width: 100%;
+}
+
+.about-copy {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  color: #666;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.about-copy p + p {
+  margin-top: 18px;
+}
+
+.about-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.about-card {
+  min-width: 0;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid #e5e5e5;
+  background: #fff;
+}
+
+.about-card h3 {
+  margin: 22px 0 10px;
+}
+
+.about-card p {
+  color: #666;
+  line-height: 1.8;
+}
+
+.about-principles {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 35px;
+}
+
+.principle {
+  min-width: 0;
+  padding: 25px 0;
+}
+
+.principle h3 {
+  margin-bottom: 10px;
+}
+
+.principle p {
+  color: #666;
+  line-height: 1.8;
+}
+
+.about-statement {
+  width: 100%;
+  margin-top: 40px;
+  padding: 55px 35px;
+  background: #111;
+  color: #fff;
+}
+
+.about-statement p {
+  color: #fff;
+  font-size: clamp(30px, 5vw, 58px);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+/* =========================================
+   HOME + ABOUT RESPONSIVE
+========================================= */
+
+@media (max-width: 760px) {
+  .home-hero {
+    min-height: auto;
+  }
+
+  .home-hero .hero-content {
+    padding: 75px 0;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(40px, 11vw, 65px);
+    letter-spacing: -3px;
+  }
+
+  .home-numbers .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-numbers .stat-card {
+    border-right: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  .home-numbers .stat-card:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .home-teams .teams-grid,
+  .home-sections .quick-grid,
+  .about-grid,
+  .about-principles {
+    grid-template-columns: 1fr;
+  }
+
+  .home-results .match {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .home-results .match-result {
+    width: 100%;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .home-achievement .achievement-content {
+    padding: 32px 24px;
+  }
+
+  .about-hero {
+    padding: 70px 0 55px;
+  }
+
+  .about-hero h1 {
+    font-size: clamp(40px, 11vw, 58px);
+    letter-spacing: -2px;
+  }
+
+  .about-hero p {
+    font-size: 15px;
+  }
+
+  .about-section {
+    padding: 60px 0;
+  }
+
+  .about-card {
+    padding: 25px;
+  }
+
+  .about-statement {
+    padding: 35px 24px;
+  }
+}
+
+@media (max-width: 380px) {
+  .home-numbers .stat-card {
+    padding: 22px 14px;
+  }
+
+  .home-results .match {
+    padding: 17px;
+  }
+
+  .home-results .match-info h3 {
+    font-size: 15px;
+  }
+}
