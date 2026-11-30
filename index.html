@@ -5,158 +5,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Vanguard Esports — независимая киберспортивная организация по Counter-Strike 2. More Than A Team.">
   <title>Vanguard Esports — More Than A Team</title>
   <link rel="stylesheet" href="style.css">
-  <style>
-    .home-hero {
-      padding: 85px 20px;
-      background: #101010;
-      color: white;
-      text-align: center;
-    }
-    .hero-mark {
-      font-size: 64px;
-      font-weight: 950;
-      letter-spacing: -7px;
-      margin-bottom: 15px;
-    }
-    .hero-mark span { color: #999; }
-    .home-hero h1 {
-      font-size: clamp(32px, 6vw, 58px);
-      margin: 0 0 15px;
-      font-weight: 900;
-    }
-    .home-hero p {
-      color: #aaa;
-      font-size: 15px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-    .hero-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 30px;
-    }
-    .hero-links a {
-      display: inline-block;
-      padding: 13px 22px;
-      border: 1px solid #fff;
-      border-radius: 7px;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-    }
-    .hero-links a.primary {
-      background: white;
-      color: #111;
-    }
-    .home-section {
-      max-width: 1150px;
-      margin: 0 auto;
-      padding: 55px 20px 10px;
-    }
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      margin-bottom: 22px;
-    }
-    .section-heading h2 {
-      font-size: 26px;
-      margin: 0;
-    }
-    .section-heading a {
-      color: #777;
-      text-decoration: none;
-      font-size: 13px;
-    }
-    .roster-grid, .result-grid, .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 15px;
-    }
-    .home-card {
-      display: block;
-      padding: 23px;
-      border: 1px solid #e6e6e6;
-      border-radius: 13px;
-      background: white;
-      color: #111;
-      text-decoration: none;
-      transition: .2s;
-    }
-    .home-card:hover {
-      border-color: #111;
-      transform: translateY(-2px);
-    }
-    .card-label {
-      color: #888;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      font-weight: 800;
-    }
-    .home-card h3 {
-      font-size: 21px;
-      margin: 10px 0;
-    }
-    .home-card p {
-      color: #777;
-      font-size: 13px;
-      line-height: 1.6;
-      margin: 0;
-    }
-    .result-score {
-      font-size: 29px;
-      font-weight: 900;
-      margin: 12px 0;
-    }
-    .result-win { color: #18834b; }
-    .result-loss { color: #b33a3a; }
-    .quick-card {
-      text-align: center;
-      padding: 25px 12px;
-      border: 1px solid #e6e6e6;
-      border-radius: 12px;
-      color: #111;
-      text-decoration: none;
-      font-weight: 800;
-    }
-    .quick-card span {
-      display: block;
-      color: #888;
-      font-size: 12px;
-      font-weight: 400;
-      margin-top: 7px;
-    }
-    .home-about {
-      background: #f5f5f5;
-      border-radius: 14px;
-      padding: 30px;
-      line-height: 1.8;
-      color: #555;
-    }
-    .home-about strong { color: #111; }
-    @media (max-width: 650px) {
-      .home-hero { padding: 65px 18px; }
-      .roster-grid, .result-grid, .quick-grid {
-        grid-template-columns: 1fr;
-      }
-      .section-heading h2 { font-size: 22px; }
-      .home-section { padding-top: 40px; }
-    }
-  </style>
 </head>
 <body>
 
-<header class="site-header">
+<header class="header">
   <div class="container header-inner">
-    <a class="logo" href="index.html">VT<span>.</span></a>
-    <nav class="main-nav">
-      <a href="index.html">Главная</a>
+    <a href="index.html" class="logo">
+      <span class="logo-mark">VT</span>
+      <span class="logo-text">VANGUARD<small>ESPORTS</small></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="navigation" id="navigation">
+      <a href="index.html" class="active">Главная</a>
       <a href="teams.html">Составы</a>
       <a href="matches.html">Матчи</a>
       <a href="statistics.html">Статистика</a>
@@ -170,116 +39,295 @@
 </header>
 
 <main>
-  <section class="home-hero">
-    <div class="hero-mark">V<span>T</span>.</div>
-    <h1>VANGUARD ESPORTS</h1>
-    <p>More Than A Team</p>
-    <div class="hero-links">
-      <a class="primary" href="teams.html">Наши составы</a>
-      <a href="matches.html">Результаты матчей</a>
-    </div>
-  </section>
 
-  <section class="home-section">
-    <div class="section-heading">
-      <h2>Наши составы</h2>
-      <a href="teams.html">Все составы →</a>
-    </div>
-    <div class="roster-grid">
-      <a class="home-card" href="teams.html">
-        <span class="card-label">Основной состав</span>
-        <h3>Vanguard Main (X Academy)</h3>
-        <p>eerrrr · marszak · Bonus_0 · Katanafire · dansik1</p>
-      </a>
-      <a class="home-card" href="teams.html">
-        <span class="card-label">Академия</span>
-        <h3>Vanguard Academy</h3>
-        <p>l1nex · rodyaipoteka · QweeZ · LunariX · ShArikS</p>
-      </a>
-      <a class="home-card" href="teams.html">
-        <span class="card-label">Молодёжный состав</span>
-        <h3>Vanguard Junior</h3>
-        <p>Sirovim · Hhaakyyyuuu · Marcelinex00 · dark3n · Открытый слот</p>
-      </a>
-      <a class="home-card" href="teams.html">
-        <span class="card-label">Соревновательный состав</span>
-        <h3>Vanguard United</h3>
-        <p>Vanil4k · hardp0wer · Hatr1 · Bloodik · m1racle</p>
-      </a>
-    </div>
-  </section>
+  <!-- HERO -->
+  <section class="hero home-hero">
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-label">COUNTER-STRIKE 2 ORGANIZATION</span>
+        <div class="hero-mark">VT</div>
+        <h1>VANGUARD ESPORTS</h1>
+        <p class="hero-subtitle">MORE THAN A TEAM</p>
 
-  <section class="home-section">
-    <div class="section-heading">
-      <h2>Последние результаты</h2>
-      <a href="matches.html">Все матчи →</a>
-    </div>
-    <div class="result-grid">
-      <div class="home-card">
-        <span class="card-label">EGX LEAGUE · 1/4 финала</span>
-        <h3>Vanguard United vs ONYX</h3>
-        <div class="result-score result-win">2 : 1</div>
-        <p>Победа Vanguard United. Выход в полуфинал.</p>
-      </div>
-      <div class="home-card">
-        <span class="card-label">NLK League · 1/4 финала</span>
-        <h3>Vanguard Academy vs Veil Team</h3>
-        <div class="result-score result-loss">0 : 2</div>
-        <p>Поражение. Nuke 5:13 · Anubis 8:13.</p>
-      </div>
-      <div class="home-card">
-        <span class="card-label">NLK League · 1/8 финала</span>
-        <h3>Vanguard Academy vs FGS Academy</h3>
-        <div class="result-score result-win">2 : 0</div>
-        <p>Победа Vanguard Academy. Ancient 13:1, Mirage 13:0 (техническая победа).</p>
-      </div>
-      <div class="home-card">
-        <span class="card-label">NLK League · 1/8 финала</span>
-        <h3>Vanguard United vs Viel Team</h3>
-        <div class="result-score result-loss">0 : 2</div>
-        <p>Поражение. Cache 7:13 · Anubis 4:13.</p>
+        <div class="hero-actions">
+          <a href="teams.html" class="btn btn-primary">Наши составы</a>
+          <a href="matches.html" class="btn btn-outline">Матчи организации</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="home-section">
-    <div class="section-heading">
-      <h2>Vanguard в цифрах</h2>
-    </div>
-    <div class="quick-grid">
-      <a class="quick-card" href="teams.html">4<span>Состава</span></a>
-      <a class="quick-card" href="players.html">23<span>Игрока в составах</span></a>
-      <a class="quick-card" href="matches.html">4<span>Турнира в истории</span></a>
-      <a class="quick-card" href="awards.html">1<span>Подтверждённое чемпионство</span></a>
+  <!-- ORGANIZATION NUMBERS -->
+  <section class="section home-numbers">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-label">VANGUARD ESPORTS</span>
+        <h2>Организация в цифрах</h2>
+        <p>Основные показатели нашей организации</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <strong>04</strong>
+          <span>Состава</span>
+        </div>
+        <div class="stat-card">
+          <strong>19</strong>
+          <span>Основных игроков</span>
+        </div>
+        <div class="stat-card">
+          <strong>04</strong>
+          <span>Турнира в истории</span>
+        </div>
+        <div class="stat-card">
+          <strong>01</strong>
+          <span>Чемпионский титул</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="home-section">
-    <div class="section-heading">
-      <h2>Разделы организации</h2>
-    </div>
-    <div class="quick-grid">
-      <a class="quick-card" href="statistics.html">Статистика<span>Личные и командные показатели</span></a>
-      <a class="quick-card" href="players.html">Игроки<span>Профили участников Vanguard</span></a>
-      <a class="quick-card" href="news.html">Новости<span>Последние события организации</span></a>
-      <a class="quick-card" href="awards.html">Награды<span>Достижения и титулы</span></a>
+  <!-- TEAMS -->
+  <section class="section home-teams">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-label">OUR ROSTERS</span>
+        <h2>Составы Vanguard</h2>
+        <p>Четыре направления. Одна организация.</p>
+      </div>
+
+      <div class="teams-grid">
+
+        <a href="teams.html" class="team-card">
+          <span class="card-label">MAIN ROSTER</span>
+          <h3>Vanguard Main</h3>
+          <span class="team-subtitle">X Academy</span>
+          <p>eerrrr · marszak · Bonus_0 · Katanafire · dansik1</p>
+          <span class="card-link">Смотреть состав →</span>
+        </a>
+
+        <a href="teams.html" class="team-card">
+          <span class="card-label">ACADEMY</span>
+          <h3>Vanguard Academy</h3>
+          <p>l1nex · rodyaipoteka · QweeZ · LunariX · ShArikS</p>
+          <span class="card-link">Смотреть состав →</span>
+        </a>
+
+        <a href="teams.html" class="team-card">
+          <span class="card-label">JUNIOR</span>
+          <h3>Vanguard Junior</h3>
+          <p>Sirovim · Hhaakyyyuuu · Marcelinex00 · dark3n</p>
+          <span class="team-status">Открыт один слот</span>
+          <span class="card-link">Смотреть состав →</span>
+        </a>
+
+        <a href="teams.html" class="team-card">
+          <span class="card-label">COMPETITIVE ROSTER</span>
+          <h3>Vanguard United</h3>
+          <p>Vanil4k · hardp0wer · Hatr1 · Bloodik · m1racle</p>
+          <span class="card-link">Смотреть состав →</span>
+        </a>
+
+      </div>
+
+      <div class="section-more">
+        <a href="teams.html" class="text-link">Все составы организации →</a>
+      </div>
     </div>
   </section>
 
-  <section class="home-section">
-    <div class="home-about">
-      <strong>Vanguard Esports</strong> — независимая киберспортивная организация по Counter-Strike 2.
-      Мы развиваем составы, поддерживаем игроков и стремимся к новым достижениям.
-      <br><strong>More Than A Team.</strong>
+  <!-- RESULTS -->
+  <section class="section home-results">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-label">MATCH HISTORY</span>
+        <h2>Последние результаты</h2>
+        <p>Официальные матчи Vanguard Esports</p>
+      </div>
+
+      <div class="matches-list">
+
+        <div class="match">
+          <div class="match-info">
+            <span class="match-tournament">EGX LEAGUE · 1/4 ФИНАЛА</span>
+            <h3>Vanguard United <span>vs</span> ONYX</h3>
+            <p>29 ноября 2026</p>
+          </div>
+          <div class="match-result">
+            <strong>2 : 1</strong>
+            <span>Победа · Выход в полуфинал</span>
+          </div>
+        </div>
+
+        <div class="match">
+          <div class="match-info">
+            <span class="match-tournament">NLK LEAGUE · 1/4 ФИНАЛА</span>
+            <h3>Vanguard Academy <span>vs</span> Veil Team</h3>
+            <p>Nuke 5:13 · Anubis 8:13</p>
+          </div>
+          <div class="match-result">
+            <strong>0 : 2</strong>
+            <span>Поражение</span>
+          </div>
+        </div>
+
+        <div class="match">
+          <div class="match-info">
+            <span class="match-tournament">NLK LEAGUE · 1/8 ФИНАЛА</span>
+            <h3>Vanguard Academy <span>vs</span> FGS Academy</h3>
+            <p>Ancient 13:1 · Mirage 13:0</p>
+          </div>
+          <div class="match-result">
+            <strong>2 : 0</strong>
+            <span>Победа · Вторая карта техническая</span>
+          </div>
+        </div>
+
+        <div class="match">
+          <div class="match-info">
+            <span class="match-tournament">NLK LEAGUE · 1/8 ФИНАЛА</span>
+            <h3>Vanguard United <span>vs</span> Viel Team</h3>
+            <p>Cache 7:13 · Anubis 4:13</p>
+          </div>
+          <div class="match-result">
+            <strong>0 : 2</strong>
+            <span>Поражение</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="section-more">
+        <a href="matches.html" class="text-link">Все матчи и турниры →</a>
+      </div>
     </div>
   </section>
+
+  <!-- ACHIEVEMENT -->
+  <section class="section home-achievement">
+    <div class="container">
+      <div class="achievement">
+        <div class="achievement-content">
+          <span class="section-label">OUR ACHIEVEMENT</span>
+          <h2>Первые большие победы</h2>
+          <p class="achievement-title">TET EPL — 1 PLACE</p>
+          <p>
+            Vanguard Main занял первое место на турнире TET EPL
+            1 ноября 2026 года. Это один из первых значимых
+            результатов организации.
+          </p>
+          <a href="awards.html" class="btn btn-primary">Все достижения</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK LINKS -->
+  <section class="section home-sections">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-label">EXPLORE VANGUARD</span>
+        <h2>Исследуй Vanguard</h2>
+        <p>Всё об организации в одном месте</p>
+      </div>
+
+      <div class="quick-grid">
+        <a href="statistics.html" class="quick-card">
+          <h3>Статистика</h3>
+          <p>Индивидуальные и командные показатели</p>
+          <span>Открыть раздел →</span>
+        </a>
+
+        <a href="players.html" class="quick-card">
+          <h3>Игроки</h3>
+          <p>Участники и персональные профили</p>
+          <span>Открыть раздел →</span>
+        </a>
+
+        <a href="news.html" class="quick-card">
+          <h3>Новости</h3>
+          <p>События и обновления организации</p>
+          <span>Открыть раздел →</span>
+        </a>
+
+        <a href="awards.html" class="quick-card">
+          <h3>Награды</h3>
+          <p>Турнирные достижения и титулы</p>
+          <span>Открыть раздел →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section home-about-section">
+    <div class="container">
+      <div class="home-about">
+        <span class="section-label">WHO WE ARE</span>
+        <h2>More Than A Team.</h2>
+        <p>
+          Vanguard Esports — независимая киберспортивная организация,
+          развивающая составы по Counter-Strike 2.
+          Мы создаём условия для роста игроков, развиваем командную
+          структуру и стремимся к новым соревновательным вершинам.
+        </p>
+        <a href="about.html" class="text-link">Подробнее об организации →</a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
-<footer class="site-footer">
+<footer class="footer">
   <div class="container">
-    <p>© 2026 Vanguard Esports. More Than A Team.</p>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-mark">VT</span>
+          <span class="logo-text">VANGUARD<small>ESPORTS</small></span>
+        </a>
+        <p>More Than A Team.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="teams.html">Составы</a>
+        <a href="matches.html">Матчи</a>
+        <a href="statistics.html">Статистика</a>
+        <a href="players.html">Игроки</a>
+        <a href="news.html">Новости</a>
+        <a href="awards.html">Награды</a>
+        <a href="about.html">О нас</a>
+        <a href="contacts.html">Контакты</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Vanguard Esports. All rights reserved.</p>
+      <span>MORE THAN A TEAM</span>
+    </div>
   </div>
 </footer>
+
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const navigation = document.getElementById("navigation");
+
+  if (menuToggle && navigation) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("open");
+      menuToggle.classList.toggle("active", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navigation.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("open");
+        menuToggle.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+</script>
 
 </body>
 </html>
