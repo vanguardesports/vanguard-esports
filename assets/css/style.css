@@ -1,20 +1,27 @@
 
-/* =========================================
-   VANGUARD ESPORTS — DESIGN SYSTEM 2026
+/* =====================================================
+   VANGUARD ESPORTS — PREMIUM HYBRID DESIGN SYSTEM
    MORE THAN A TEAM.
-   ========================================= */
+   VERSION 2.0 — 2026
+   ===================================================== */
 
 :root {
   --white: #ffffff;
   --black: #090909;
-  --dark: #151515;
+  --dark: #111111;
+  --dark-soft: #191919;
   --gray: #777777;
   --muted: #999999;
   --light: #f5f5f5;
   --border: #e8e8e8;
+  --dark-border: #292929;
+
   --container: 1240px;
+  --header-height: 82px;
   --transition: .25s ease;
 }
+
+/* RESET */
 
 * {
   margin: 0;
@@ -33,6 +40,7 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   line-height: 1.6;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -50,24 +58,30 @@ img {
   max-width: 100%;
 }
 
+::selection {
+  background: var(--black);
+  color: var(--white);
+}
+
 .container {
   width: min(var(--container), calc(100% - 64px));
   margin: 0 auto;
 }
 
-/* =========================================
-   HEADER AND NAVIGATION
-   ========================================= */
+/* =====================================================
+   HEADER
+   ===================================================== */
 
 .header {
   width: 100%;
-  height: 82px;
+  height: var(--header-height);
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(255,255,255,.97);
+  background: rgba(255,255,255,.96);
   border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .header-inner {
@@ -95,6 +109,11 @@ img {
   font-size: 17px;
   font-weight: 900;
   letter-spacing: -1px;
+  transition: var(--transition);
+}
+
+.logo:hover .logo-mark {
+  background: #333;
 }
 
 .logo-text {
@@ -114,13 +133,25 @@ img {
 .navigation {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 23px;
 }
 
 .navigation a {
-  color: #666;
-  font-size: 12px;
+  position: relative;
+  color: #777;
+  font-size: 11px;
   font-weight: 800;
+  transition: var(--transition);
+}
+
+.navigation a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -8px;
+  height: 1px;
+  background: var(--black);
   transition: var(--transition);
 }
 
@@ -129,9 +160,9 @@ img {
   color: var(--black);
 }
 
-.navigation a.active {
-  text-decoration: underline;
-  text-underline-offset: 7px;
+.navigation a:hover::after,
+.navigation a.active::after {
+  right: 0;
 }
 
 .menu-toggle {
@@ -145,8 +176,8 @@ img {
 
 .menu-toggle span {
   display: block;
-  height: 2px;
   width: 100%;
+  height: 2px;
   margin: 5px 0;
   background: var(--black);
   transition: var(--transition);
@@ -160,12 +191,12 @@ img {
   transform: translateY(-3.5px) rotate(-45deg);
 }
 
-/* =========================================
-   GENERAL SECTIONS
-   ========================================= */
+/* =====================================================
+   GENERAL TYPOGRAPHY
+   ===================================================== */
 
 .section {
-  padding: 100px 0;
+  padding: 105px 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -183,12 +214,12 @@ img {
   align-items: end;
   justify-content: space-between;
   gap: 25px;
-  margin-bottom: 40px;
+  margin-bottom: 45px;
 }
 
 .section-heading h2,
 .section-title-row h2 {
-  font-size: clamp(36px, 5vw, 64px);
+  font-size: clamp(36px, 5vw, 66px);
   line-height: 1;
   font-weight: 900;
   letter-spacing: -3px;
@@ -197,26 +228,26 @@ img {
 .section-heading p {
   max-width: 500px;
   color: var(--gray);
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .page-intro {
-  padding: 100px 0 75px;
+  padding: 105px 0 75px;
   border-bottom: 1px solid var(--border);
 }
 
 .page-title {
-  max-width: 900px;
-  font-size: clamp(42px, 7vw, 78px);
-  line-height: 1.05;
+  max-width: 950px;
+  font-size: clamp(44px, 7vw, 86px);
+  line-height: .98;
   font-weight: 900;
-  letter-spacing: -3px;
+  letter-spacing: -4px;
   text-transform: uppercase;
 }
 
 .page-description {
   max-width: 650px;
-  margin-top: 24px;
+  margin-top: 25px;
   color: var(--gray);
   font-size: 17px;
   line-height: 1.8;
@@ -224,31 +255,31 @@ img {
 
 .text-link {
   display: inline-block;
-  padding-bottom: 4px;
+  padding-bottom: 5px;
   border-bottom: 1px solid var(--black);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 900;
   transition: var(--transition);
 }
 
 .text-link:hover {
-  opacity: .55;
+  opacity: .5;
 }
 
-/* =========================================
+/* =====================================================
    BUTTONS
-   ========================================= */
+   ===================================================== */
 
 .button {
   min-height: 52px;
-  padding: 0 24px;
+  padding: 0 26px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--black);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 900;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
   transition: var(--transition);
 }
 
@@ -261,6 +292,7 @@ img {
 .button-dark:hover,
 .button-primary:hover {
   background: #333;
+  border-color: #333;
 }
 
 .button-light {
@@ -273,31 +305,32 @@ img {
   color: var(--white);
 }
 
-/* =========================================
+/* =====================================================
    HERO
-   ========================================= */
+   ===================================================== */
 
 .hero {
-  min-height: 620px;
+  min-height: 660px;
   display: flex;
   align-items: center;
   position: relative;
   overflow: hidden;
-  border-bottom: 1px solid var(--border);
   background: var(--white);
+  border-bottom: 1px solid var(--border);
 }
 
 .hero-content {
   position: relative;
   z-index: 1;
-  padding: 90px 0;
+  padding: 100px 0;
 }
 
 .hero h1 {
-  font-size: clamp(60px, 10vw, 130px);
-  line-height: .9;
+  font-size: clamp(62px, 10vw, 138px);
+  line-height: .87;
   font-weight: 900;
-  letter-spacing: -8px;
+  letter-spacing: -9px;
+  text-transform: uppercase;
 }
 
 .hero h1 span {
@@ -306,9 +339,9 @@ img {
 
 .hero-description {
   max-width: 620px;
-  margin-top: 32px;
+  margin-top: 35px;
   color: var(--gray);
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.8;
 }
 
@@ -328,9 +361,47 @@ img {
   text-transform: uppercase;
 }
 
-/* =========================================
+/* =====================================================
+   DARK SECTIONS
+   ===================================================== */
+
+.section-dark,
+.dark-section {
+  background: var(--black);
+  color: var(--white);
+}
+
+.section-dark .section-label,
+.dark-section .section-label {
+  color: #888;
+}
+
+.section-dark p,
+.dark-section p {
+  color: #aaa;
+}
+
+.section-dark .text-link,
+.dark-section .text-link {
+  border-color: var(--white);
+  color: var(--white);
+}
+
+.section-dark .button-light,
+.dark-section .button-light {
+  border-color: var(--white);
+  color: var(--white);
+}
+
+.section-dark .button-light:hover,
+.dark-section .button-light:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+/* =====================================================
    STATISTICS BLOCKS
-   ========================================= */
+   ===================================================== */
 
 .stats {
   border-bottom: 1px solid var(--border);
@@ -342,7 +413,7 @@ img {
 }
 
 .stat {
-  padding: 35px 25px;
+  padding: 40px 25px;
   border-right: 1px solid var(--border);
 }
 
@@ -352,14 +423,15 @@ img {
 
 .stat strong {
   display: block;
-  font-size: 40px;
+  font-size: clamp(32px, 4vw, 48px);
   font-weight: 900;
-  line-height: 1.2;
+  line-height: 1.1;
+  letter-spacing: -2px;
 }
 
 .stat span {
   display: block;
-  margin-top: 8px;
+  margin-top: 10px;
   color: var(--gray);
   font-size: 10px;
   font-weight: 800;
@@ -367,9 +439,9 @@ img {
   text-transform: uppercase;
 }
 
-/* =========================================
+/* =====================================================
    TEAM CARDS
-   ========================================= */
+   ===================================================== */
 
 .teams-section {
   background: var(--light);
@@ -382,8 +454,8 @@ img {
 }
 
 .team-card {
-  min-height: 280px;
-  padding: 28px;
+  min-height: 290px;
+  padding: 30px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -395,13 +467,13 @@ img {
 
 .team-card:hover {
   border-color: var(--black);
-  transform: translateY(-4px);
+  transform: translateY(-5px);
 }
 
 .team-number {
   color: var(--muted);
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 11px;
+  font-weight: 900;
   letter-spacing: 2px;
 }
 
@@ -415,22 +487,24 @@ img {
 }
 
 .team-card h3 {
-  font-size: 27px;
+  font-size: 28px;
   font-weight: 900;
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: -1px;
 }
 
 .team-card p {
-  margin-top: 12px;
+  margin-top: 13px;
   color: var(--gray);
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
 .team-card a {
   margin-top: 20px;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 900;
+  letter-spacing: 1px;
 }
 
 .card-arrow {
@@ -438,20 +512,26 @@ img {
   right: 25px;
   bottom: 25px;
   font-size: 22px;
+  transition: var(--transition);
 }
 
-/* =========================================
+.team-card:hover .card-arrow {
+  transform: translate(4px, -4px);
+}
+
+/* =====================================================
    ACHIEVEMENTS
-   ========================================= */
+   ===================================================== */
 
 .achievement {
   display: grid;
   grid-template-columns: 1fr 1fr;
   border: 1px solid var(--border);
+  background: var(--white);
 }
 
 .achievement-image {
-  min-height: 300px;
+  min-height: 330px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -466,17 +546,18 @@ img {
 }
 
 .achievement-info {
-  padding: 40px;
+  padding: 45px;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
 .achievement-info h3 {
-  margin: 15px 0;
-  font-size: 32px;
-  line-height: 1.15;
+  margin: 17px 0;
+  font-size: 34px;
+  line-height: 1.1;
   font-weight: 900;
+  letter-spacing: -1px;
 }
 
 .achievement-info p {
@@ -499,8 +580,8 @@ img {
 }
 
 .achievement-content {
-  min-height: 380px;
-  padding: 50px;
+  min-height: 400px;
+  padding: 55px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
@@ -511,9 +592,9 @@ img {
 
 .achievement-content h2 {
   margin: 20px 0;
-  font-size: clamp(40px, 6vw, 70px);
-  line-height: .95;
-  letter-spacing: -3px;
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: .92;
+  letter-spacing: -4px;
 }
 
 .achievement-content p {
@@ -522,12 +603,12 @@ img {
 }
 
 .achievement-content .button {
-  margin-top: 20px;
+  margin-top: 25px;
   border-color: var(--white);
 }
 
 .achievement-mark {
-  min-height: 240px;
+  min-height: 250px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -537,7 +618,7 @@ img {
 }
 
 .achievement-mark span {
-  font-size: 90px;
+  font-size: 100px;
   font-weight: 900;
 }
 
@@ -551,12 +632,12 @@ img {
   letter-spacing: 3px;
 }
 
-/* =========================================
+/* =====================================================
    ROSTERS
-   ========================================= */
+   ===================================================== */
 
 .roster-section {
-  padding: 85px 0;
+  padding: 90px 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -565,14 +646,14 @@ img {
 }
 
 .roster-heading {
-  margin-bottom: 35px;
+  margin-bottom: 38px;
 }
 
 .roster-number {
   display: block;
   margin-bottom: 12px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: 3px;
 }
@@ -582,16 +663,16 @@ img {
 }
 
 .roster-heading h2 {
-  font-size: clamp(32px, 5vw, 54px);
+  font-size: clamp(34px, 5vw, 58px);
   font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: -2px;
+  line-height: 1.05;
+  letter-spacing: -3px;
 }
 
 .roster-heading p {
   margin-top: 12px;
   color: var(--gray);
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .roster-list {
@@ -601,7 +682,7 @@ img {
 }
 
 .roster-player {
-  min-height: 78px;
+  min-height: 82px;
   padding: 20px 25px;
   display: flex;
   align-items: center;
@@ -619,44 +700,45 @@ img {
 
 .roster-player span {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
 }
 
 .roster-player strong {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 900;
 }
 
-/* =========================================
+/* =====================================================
    MATCHES
-   ========================================= */
+   ===================================================== */
 
 .page {
   min-height: 65vh;
-  padding: 75px 0 100px;
+  padding: 80px 0 110px;
 }
 
 .section-title {
-  margin-bottom: 12px;
-  font-size: clamp(36px, 6vw, 64px);
+  margin-bottom: 15px;
+  font-size: clamp(38px, 6vw, 68px);
   font-weight: 900;
-  letter-spacing: -3px;
-  line-height: 1;
+  letter-spacing: -4px;
+  line-height: .98;
 }
 
 .subtitle {
   max-width: 650px;
-  margin-bottom: 35px;
+  margin-bottom: 38px;
   color: var(--gray);
   font-size: 15px;
+  line-height: 1.8;
 }
 
 .filters {
   display: flex;
   flex-wrap: wrap;
   gap: 9px;
-  margin: 30px 0;
+  margin: 32px 0;
 }
 
 .filter {
@@ -664,8 +746,8 @@ img {
   border: 1px solid var(--border);
   background: var(--white);
   color: var(--black);
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 10px;
+  font-weight: 900;
   transition: var(--transition);
 }
 
@@ -678,11 +760,11 @@ img {
 
 .match-list {
   display: grid;
-  gap: 15px;
+  gap: 16px;
 }
 
 .match {
-  padding: 25px;
+  padding: 27px;
   border: 1px solid var(--border);
   background: var(--white);
   transition: var(--transition);
@@ -690,6 +772,7 @@ img {
 
 .match:hover {
   border-color: var(--black);
+  box-shadow: 0 12px 30px rgba(0,0,0,.045);
 }
 
 .match-top {
@@ -697,21 +780,22 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .tournament {
   color: var(--gray);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
 }
 
 .status {
-  padding: 5px 10px;
+  padding: 5px 11px;
   border: 1px solid var(--border);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 900;
+  letter-spacing: 1px;
   text-transform: uppercase;
 }
 
@@ -742,18 +826,18 @@ img {
 }
 
 .score {
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 900;
-  letter-spacing: -1px;
+  letter-spacing: -2px;
 }
 
 .maps {
-  margin-top: 22px;
+  margin-top: 23px;
   border-top: 1px solid var(--border);
 }
 
 .map-row {
-  padding: 12px 0;
+  padding: 13px 0;
   display: flex;
   justify-content: space-between;
   gap: 15px;
@@ -766,9 +850,9 @@ img {
 }
 
 .match-info {
-  margin-top: 15px;
+  margin-top: 16px;
   color: var(--gray);
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .empty {
@@ -779,13 +863,13 @@ img {
   text-align: center;
 }
 
-/* =========================================
+/* =====================================================
    NEWS
-   ========================================= */
+   ===================================================== */
 
 .news-hero,
 .news-section {
-  padding: 75px 0;
+  padding: 80px 0;
 }
 
 .news-grid {
@@ -803,11 +887,11 @@ img {
 
 .news-card:hover {
   border-color: var(--black);
-  transform: translateY(-3px);
+  transform: translateY(-4px);
 }
 
 .news-card-image {
-  height: 230px;
+  height: 250px;
   overflow: hidden;
   background: var(--light);
 }
@@ -820,17 +904,17 @@ img {
 }
 
 .news-card:hover .news-card-image img {
-  transform: scale(1.03);
+  transform: scale(1.035);
 }
 
 .news-card-content {
-  padding: 25px;
+  padding: 27px;
 }
 
 .news-category,
 .news-date {
   color: var(--gray);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 900;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -838,10 +922,11 @@ img {
 
 .news-card h2,
 .news-card h3 {
-  margin: 12px 0;
-  font-size: 24px;
+  margin: 14px 0;
+  font-size: 25px;
   font-weight: 900;
   line-height: 1.2;
+  letter-spacing: -.5px;
 }
 
 .news-card p {
@@ -857,63 +942,63 @@ img {
   text-align: center;
 }
 
-/* =========================================
+/* =====================================================
    ARTICLES
-   ========================================= */
+   ===================================================== */
 
 .article-hero {
-  padding: 75px 0 35px;
+  padding: 85px 0 40px;
 }
 
 .article-label,
 .article-date,
 .article-team {
   color: var(--gray);
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 10px;
+  font-weight: 900;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
 
 .article-hero h1 {
-  max-width: 900px;
-  margin: 20px 0;
-  font-size: clamp(38px, 6vw, 70px);
+  max-width: 950px;
+  margin: 22px 0;
+  font-size: clamp(40px, 6vw, 76px);
   font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -3px;
+  line-height: 1;
+  letter-spacing: -4px;
 }
 
 .article-lead {
   max-width: 750px;
   color: var(--gray);
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.8;
 }
 
 .article-cover {
-  max-height: 500px;
-  margin: 30px auto;
+  max-height: 520px;
+  margin: 35px auto;
   overflow: hidden;
   background: var(--light);
 }
 
 .article-cover img {
   width: 100%;
-  max-height: 500px;
+  max-height: 520px;
   object-fit: cover;
 }
 
 .article-body {
   max-width: 800px;
-  margin: 45px auto 80px;
+  margin: 50px auto 90px;
   font-size: 16px;
   line-height: 1.9;
 }
 
 .article-body h2 {
-  margin: 35px 0 15px;
-  font-size: 28px;
+  margin: 40px 0 16px;
+  font-size: 29px;
   font-weight: 900;
 }
 
@@ -927,8 +1012,8 @@ img {
 }
 
 .article-quote {
-  margin: 30px 0;
-  padding: 25px;
+  margin: 35px 0;
+  padding: 27px;
   border-left: 3px solid var(--black);
   background: var(--light);
   font-size: 19px;
@@ -938,7 +1023,7 @@ img {
 .article-back {
   display: inline-block;
   margin-top: 25px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 900;
 }
 
@@ -947,126 +1032,161 @@ img {
   border-top: 1px solid var(--border);
 }
 
-/* =========================================
+/* =====================================================
    ABOUT
-   ========================================= */
+   ===================================================== */
 
 .about-hero {
-  padding: 100px 0;
+  padding: 100px 0 85px;
   border-bottom: 1px solid var(--border);
 }
 
 .about-hero h1 {
-  max-width: 900px;
-  font-size: clamp(42px, 8vw, 90px);
+  max-width: 950px;
+  margin: 22px 0;
+  font-size: clamp(44px, 8vw, 90px);
   line-height: .98;
-  font-weight: 900;
   letter-spacing: -4px;
-}
-
-.about-statement {
-  padding: 75px 0;
-  background: var(--black);
-  color: var(--white);
-  text-align: center;
-}
-
-.about-statement h2 {
-  font-size: clamp(30px, 5vw, 55px);
   font-weight: 900;
+}
+
+.about-hero p {
+  max-width: 650px;
+  color: var(--gray);
+  font-size: 18px;
+  line-height: 1.8;
 }
 
 .about-section {
-  padding: 80px 0;
+  padding: 85px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.about-section h2 {
+  margin: 18px 0 27px;
+  font-size: clamp(32px, 5vw, 50px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+  font-weight: 900;
+}
+
+.about-copy {
+  max-width: 760px;
+  color: #666;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.about-copy p + p {
+  margin-top: 20px;
 }
 
 .about-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 35px;
 }
 
 .about-card {
-  padding: 30px;
+  min-width: 0;
+  padding: 32px 25px;
   border: 1px solid var(--border);
+  background: var(--white);
+  transition: var(--transition);
+}
+
+.about-card:hover {
+  border-color: var(--black);
+  transform: translateY(-4px);
 }
 
 .about-card-number {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
+  letter-spacing: 3px;
   font-weight: 900;
 }
 
 .about-card h3 {
-  margin: 20px 0 10px;
-  font-size: 24px;
+  margin: 27px 0 13px;
+  font-size: 25px;
   font-weight: 900;
 }
 
-.about-card p,
-.about-copy {
+.about-card p {
   color: var(--gray);
-  font-size: 14px;
-  line-height: 1.9;
+  line-height: 1.8;
 }
 
 .about-principles {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 35px;
+  margin-top: 30px;
 }
 
 .principle {
-  padding: 25px;
-  border-top: 1px solid var(--black);
-}
-
-.principle > span {
-  color: var(--muted);
-  font-size: 12px;
+  padding: 27px 0;
+  border-top: 1px solid var(--border);
 }
 
 .principle h3 {
-  margin: 15px 0;
-  font-size: 22px;
+  margin-bottom: 10px;
+  font-size: 21px;
   font-weight: 900;
 }
 
 .principle p {
   color: var(--gray);
-  font-size: 13px;
   line-height: 1.8;
 }
 
-/* =========================================
+.about-statement {
+  margin-top: 40px;
+  padding: 60px 40px;
+  background: var(--black);
+  color: var(--white);
+}
+
+.about-statement p {
+  font-size: clamp(30px, 5vw, 58px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -2px;
+}
+
+/* =====================================================
    AWARDS
-   ========================================= */
+   ===================================================== */
 
 .awards-intro {
-  padding: 90px 0 65px;
+  padding: 100px 0 70px;
 }
 
 .awards-page {
-  padding: 40px 0 100px;
+  padding: 45px 0 110px;
 }
 
 .award-card {
   display: grid;
   grid-template-columns: 180px 1fr;
   gap: 30px;
-  padding: 30px;
+  padding: 32px;
   margin-bottom: 16px;
   border: 1px solid var(--border);
+  background: var(--white);
   transition: var(--transition);
 }
 
 .award-card:hover {
   border-color: var(--black);
+  transform: translateY(-3px);
 }
 
 .award-info h2 {
   margin: 8px 0;
-  font-size: 27px;
+  font-size: 28px;
   font-weight: 900;
 }
 
@@ -1075,16 +1195,16 @@ img {
   font-size: 14px;
 }
 
-/* =========================================
+/* =====================================================
    CONTACTS
-   ========================================= */
+   ===================================================== */
 
 .contacts-intro {
-  padding: 90px 0 60px;
+  padding: 100px 0 65px;
 }
 
 .contacts-page {
-  padding: 40px 0 100px;
+  padding: 45px 0 110px;
 }
 
 .contacts-grid {
@@ -1094,18 +1214,20 @@ img {
 }
 
 .contact-card {
-  padding: 30px;
+  padding: 32px;
   border: 1px solid var(--border);
+  background: var(--white);
   transition: var(--transition);
 }
 
 .contact-card:hover {
   border-color: var(--black);
+  transform: translateY(-3px);
 }
 
 .contact-card h2 {
-  margin: 12px 0;
-  font-size: 24px;
+  margin: 14px 0;
+  font-size: 25px;
   font-weight: 900;
 }
 
@@ -1114,33 +1236,48 @@ img {
   font-size: 14px;
 }
 
-/* =========================================
+/* =====================================================
    FOOTER
-   ========================================= */
+   ===================================================== */
 
 .footer {
-  padding-top: 55px;
+  padding-top: 65px;
+  background: var(--black);
+  color: var(--white);
+  border-top: 1px solid var(--black);
+}
+
+.footer .logo-mark {
   background: var(--white);
-  border-top: 1px solid var(--border);
+  color: var(--black);
+}
+
+.footer .logo:hover .logo-mark {
+  background: #ddd;
+}
+
+.footer .logo-text {
+  color: var(--white);
 }
 
 .footer-main {
-  padding-bottom: 40px;
+  padding-bottom: 45px;
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr;
   gap: 35px;
 }
 
 .footer-description {
-  max-width: 270px;
+  max-width: 280px;
   margin-top: 18px;
-  color: var(--gray);
+  color: #999;
   font-size: 12px;
   line-height: 1.8;
 }
 
 .footer-title {
-  margin-bottom: 18px;
+  margin-bottom: 20px;
+  color: var(--white);
   font-size: 10px;
   font-weight: 900;
   letter-spacing: 3px;
@@ -1148,45 +1285,45 @@ img {
 
 .footer-links {
   display: grid;
-  gap: 12px;
+  gap: 13px;
 }
 
 .footer-links a,
 .footer-nav a {
-  color: var(--gray);
+  color: #999;
   font-size: 12px;
   transition: var(--transition);
 }
 
 .footer-links a:hover,
 .footer-nav a:hover {
-  color: var(--black);
+  color: var(--white);
 }
 
 .footer-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 15px 20px;
+  gap: 15px 22px;
 }
 
 .footer-bottom {
-  min-height: 65px;
-  padding: 18px 0;
+  min-height: 70px;
+  padding: 20px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
+  border-top: 1px solid var(--dark-border);
+  color: #777;
   font-size: 10px;
 }
 
-/* =========================================
-   404 PAGE
-   ========================================= */
+/* =====================================================
+   404
+   ===================================================== */
 
 .error-page {
-  min-height: 65vh;
+  min-height: 70vh;
   padding: 100px 0;
   display: flex;
   flex-direction: column;
@@ -1196,26 +1333,31 @@ img {
 }
 
 .error-code {
-  font-size: clamp(90px, 18vw, 180px);
+  font-size: clamp(100px, 18vw, 190px);
   font-weight: 900;
-  line-height: 1;
+  line-height: .9;
   letter-spacing: -10px;
 }
 
 .error-link {
-  margin-top: 25px;
-  padding: 14px 22px;
+  margin-top: 30px;
+  padding: 15px 25px;
   background: var(--black);
   color: var(--white);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 900;
+  transition: var(--transition);
 }
 
-/* =========================================
-   RESPONSIVE — TABLETS
-   ========================================= */
+.error-link:hover {
+  background: #333;
+}
 
-@media (max-width: 1000px) {
+/* =====================================================
+   RESPONSIVE — TABLET
+   ===================================================== */
+
+@media (max-width: 1050px) {
   .navigation {
     gap: 14px;
   }
@@ -1233,17 +1375,17 @@ img {
   }
 }
 
-/* =========================================
+/* =====================================================
    RESPONSIVE — MOBILE
-   ========================================= */
+   ===================================================== */
 
 @media (max-width: 760px) {
-  .container {
-    width: calc(100% - 36px);
+  :root {
+    --header-height: 72px;
   }
 
-  .header {
-    height: 72px;
+  .container {
+    width: calc(100% - 36px);
   }
 
   .header-inner {
@@ -1276,7 +1418,7 @@ img {
     gap: 0;
     background: var(--white);
     border-bottom: 1px solid var(--border);
-    box-shadow: 0 12px 20px rgba(0,0,0,.06);
+    box-shadow: 0 15px 25px rgba(0,0,0,.07);
   }
 
   .navigation.open {
@@ -1284,21 +1426,25 @@ img {
   }
 
   .navigation a {
-    padding: 13px 0;
+    padding: 14px 0;
     border-bottom: 1px solid var(--border);
-    font-size: 14px;
+    font-size: 13px;
+  }
+
+  .navigation a::after {
+    display: none;
   }
 
   .section {
-    padding: 65px 0;
+    padding: 70px 0;
   }
 
   .page-intro {
-    padding: 65px 0 50px;
+    padding: 70px 0 50px;
   }
 
   .page-title {
-    font-size: clamp(36px, 11vw, 54px);
+    font-size: clamp(38px, 11vw, 58px);
     letter-spacing: -2px;
   }
 
@@ -1311,16 +1457,16 @@ img {
   }
 
   .hero-content {
-    padding: 75px 0;
+    padding: 80px 0;
   }
 
   .hero h1 {
-    font-size: clamp(48px, 13vw, 78px);
-    letter-spacing: -4px;
+    font-size: clamp(50px, 13vw, 82px);
+    letter-spacing: -5px;
   }
 
   .hero-description {
-    margin-top: 25px;
+    margin-top: 26px;
     font-size: 15px;
   }
 
@@ -1337,14 +1483,14 @@ img {
   }
 
   .stat {
-    padding: 22px 10px;
+    padding: 25px 10px;
     border-right: 0;
     border-left: 0 !important;
     border-bottom: 1px solid var(--border);
   }
 
   .stat strong {
-    font-size: 30px;
+    font-size: 32px;
   }
 
   .section-heading {
@@ -1369,7 +1515,7 @@ img {
 
   .team-card,
   .team-card:last-child {
-    min-height: 230px;
+    min-height: 240px;
     grid-column: auto;
   }
 
@@ -1378,15 +1524,15 @@ img {
   }
 
   .achievement-image {
-    min-height: 220px;
+    min-height: 230px;
   }
 
   .achievement-info {
-    padding: 25px;
+    padding: 28px;
   }
 
   .achievement-content {
-    padding: 30px 22px;
+    padding: 35px 24px;
     grid-template-columns: 1fr;
   }
 
@@ -1395,11 +1541,11 @@ img {
   }
 
   .roster-section {
-    padding: 60px 0;
+    padding: 65px 0;
   }
 
   .roster-heading h2 {
-    font-size: 34px;
+    font-size: 36px;
   }
 
   .roster-list {
@@ -1408,16 +1554,16 @@ img {
   }
 
   .roster-player {
-    min-height: 68px;
+    min-height: 70px;
     padding: 16px;
   }
 
   .roster-player strong {
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .page {
-    padding: 55px 0 75px;
+    padding: 60px 0 80px;
   }
 
   .teams {
@@ -1430,7 +1576,7 @@ img {
   }
 
   .score {
-    font-size: 24px;
+    font-size: 25px;
   }
 
   .match {
@@ -1448,11 +1594,11 @@ img {
   .award-card {
     grid-template-columns: 1fr;
     gap: 15px;
-    padding: 22px;
+    padding: 23px;
   }
 
   .article-hero {
-    padding-top: 55px;
+    padding-top: 60px;
   }
 
   .article-hero h1 {
@@ -1465,23 +1611,35 @@ img {
   }
 
   .article-body {
-    margin: 30px auto 55px;
+    margin: 35px auto 60px;
     font-size: 15px;
   }
 
   .about-hero {
-    padding: 70px 0;
+    padding: 75px 0 55px;
   }
 
   .about-hero h1 {
-    font-size: 48px;
+    font-size: 49px;
     letter-spacing: -2px;
+  }
+
+  .about-hero p {
+    font-size: 15px;
+  }
+
+  .about-section {
+    padding: 60px 0;
+  }
+
+  .about-statement {
+    padding: 38px 25px;
   }
 
   .footer-main {
     grid-template-columns: 1fr;
-    gap: 25px;
-    padding-bottom: 35px;
+    gap: 28px;
+    padding-bottom: 38px;
   }
 
   .footer-bottom {
@@ -1499,6 +1657,10 @@ img {
   }
 }
 
+/* =====================================================
+   SMALL MOBILE
+   ===================================================== */
+
 @media (max-width: 380px) {
   .container {
     width: calc(100% - 28px);
@@ -1506,6 +1668,7 @@ img {
 
   .hero h1 {
     font-size: 46px;
+    letter-spacing: -3px;
   }
 
   .section-heading h2 {
@@ -1514,5 +1677,23 @@ img {
 
   .article-hero h1 {
     font-size: 34px;
+  }
+
+  .about-hero h1 {
+    font-size: 40px;
+  }
+}
+
+/* =====================================================
+   ACCESSIBILITY
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
   }
 }
