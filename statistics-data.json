@@ -166,6 +166,29 @@
           ]
         }
       ]
+    },
+    {
+      "id": "egx-academy-nex-team-qf",
+      "tournament": "EGX LEAGUE",
+      "team": "Vanguard Academy",
+      "opponent": "Nex. Team",
+      "stage": "1/4 финала",
+      "date": "2026-11-30",
+      "time": "18:00",
+      "series_result": "ТП",
+      "technical_result": "win",
+      "maps": []
+    },
+    {
+      "id": "egx-academy-nightspire-sf",
+      "tournament": "EGX LEAGUE",
+      "team": "Vanguard Academy",
+      "opponent": "NightSpire",
+      "stage": "1/2 финала",
+      "date": "2026-12-01",
+      "series_result": "ТП",
+      "technical_result": "win",
+      "maps": []
     }
   ]
 }
