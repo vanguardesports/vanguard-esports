@@ -249,6 +249,12 @@
       text-decoration: underline;
     }
 
+    .technical-result {
+      display: inline-block;
+      color: #16834b;
+      font-weight: 850;
+    }
+
     .empty-state,
     .loading-state {
       padding: 35px 20px;
@@ -437,7 +443,8 @@
   <section class="stats-section">
     <h2>Официальные матчи и карты</h2>
     <p class="stats-section-description">
-      История сыгранных карт с результатами и MVP.
+      История сыгранных карт и официальных серий с результатами и MVP.
+      Технические результаты отображаются отдельно.
     </p>
 
     <div id="maps-list">
@@ -531,6 +538,9 @@ function getPlayerRoster(nickname) {
 }
 
 function getSeriesResult(match) {
+  // Технические результаты не являются числовым счётом серии.
+  if (match.technical_result) return null;
+
   if (!match.series_result) return null;
 
   const numbers = String(match.series_result).match(/\d+/g);
@@ -548,6 +558,7 @@ function buildPlayerStats(matches) {
 
   matches.forEach(match => {
     (match.maps || []).forEach(map => {
+      // Технические карты не добавляют личную статистику.
       if (map.technical) return;
 
       (map.players || []).forEach(row => {
@@ -640,10 +651,6 @@ function renderSummary() {
     return total + (match.maps || []).filter(map => !map.technical).length;
   }, 0);
 
-  const totalKills = allPlayers.reduce((sum, player) => {
-    return sum + player.kills;
-  }, 0);
-
   const totalMvps = allPlayers.reduce((sum, player) => {
     return sum + player.mvps;
   }, 0);
@@ -696,13 +703,20 @@ function renderTeamStatistics() {
 
     stats.series += 1;
 
-    const result = getSeriesResult(match);
+    // Сначала учитываем технический результат серии.
+    if (match.technical_result === "win") {
+      stats.wins += 1;
+    } else if (match.technical_result === "loss") {
+      stats.losses += 1;
+    } else {
+      const result = getSeriesResult(match);
 
-    if (result) {
-      if (result.own > result.opponent) {
-        stats.wins += 1;
-      } else if (result.own < result.opponent) {
-        stats.losses += 1;
+      if (result) {
+        if (result.own > result.opponent) {
+          stats.wins += 1;
+        } else if (result.own < result.opponent) {
+          stats.losses += 1;
+        }
       }
     }
 
@@ -859,11 +873,75 @@ function renderPlayers() {
   `;
 }
 
+function getMatchDate(match) {
+  const parts = [];
+
+  if (match.date) {
+    parts.push(match.date);
+  }
+
+  if (match.time) {
+    parts.push(match.time + " МСК");
+  }
+
+  return parts.join(" · ");
+}
+
+function getTechnicalResultText(match) {
+  if (match.technical_result === "win") {
+    return "Техническая победа Vanguard";
+  }
+
+  if (match.technical_result === "loss") {
+    return "Техническое поражение Vanguard";
+  }
+
+  return "Технический результат";
+}
+
 function renderMaps() {
   const html = [];
 
   allMatches.slice().reverse().forEach(match => {
-    (match.maps || []).slice().reverse().forEach(map => {
+    const maps = match.maps || [];
+    const matchDate = getMatchDate(match);
+
+    // Отображаем технические серии, даже если в них нет сыгранных карт.
+    if (maps.length === 0 && match.technical_result) {
+      html.push(`
+        <div class="map-card">
+          <div class="map-card-head">
+            <strong>
+              ${match.team || "Vanguard"} — ${match.opponent || "Соперник"}
+            </strong>
+            <span>
+              ${match.tournament || "Турнир"}
+              ${match.stage ? " · " + match.stage : ""}
+              ${matchDate ? " · " + matchDate : ""}
+            </span>
+          </div>
+
+          <p>
+            <span class="technical-result">
+              ${getTechnicalResultText(match)}
+            </span>
+          </p>
+
+          <p>
+            Серия:
+            <strong>${match.series_result || "ТП"}</strong>
+          </p>
+
+          <p class="stat-muted">
+            Карты не сыграны. Индивидуальная статистика отсутствует.
+          </p>
+        </div>
+      `);
+
+      return;
+    }
+
+    maps.slice().reverse().forEach(map => {
       const isTechnical = Boolean(map.technical);
 
       const resultClass = map.result === "win"
@@ -878,26 +956,28 @@ function renderMaps() {
           ? "Поражение"
           : "Результат";
 
-      const technicalText = isTechnical
-        ? " · Технический результат"
-        : "";
-
       html.push(`
         <div class="map-card">
           <div class="map-card-head">
-            <strong>${match.team || "Vanguard"} — ${match.opponent || "Соперник"}</strong>
+            <strong>
+              ${match.team || "Vanguard"} — ${match.opponent || "Соперник"}
+            </strong>
             <span>
               ${match.tournament || "Турнир"}
               ${match.stage ? " · " + match.stage : ""}
-              ${match.date ? " · " + match.date : ""}
+              ${matchDate ? " · " + matchDate : ""}
             </span>
           </div>
 
           <p>
             <strong>${map.name || "Карта"}</strong>
             · ${map.score || "—"}
-            <span class="${resultClass}">${resultText}</span>
-            ${technicalText}
+
+            ${
+              isTechnical
+                ? '<span class="technical-result">Технический результат карты</span>'
+                : `<span class="${resultClass}">${resultText}</span>`
+            }
           </p>
 
           <p>Серия: ${match.series_result || "—"}</p>
@@ -911,6 +991,12 @@ function renderMaps() {
                 </p>`
               : ""
           }
+
+          ${
+            isTechnical
+              ? '<p class="stat-muted">Индивидуальная статистика по технической карте отсутствует.</p>'
+              : ""
+          }
         </div>
       `);
     });
@@ -918,7 +1004,7 @@ function renderMaps() {
 
   document.getElementById("maps-list").innerHTML = html.length
     ? html.join("")
-    : '<div class="empty-state">Пока нет добавленных карт.</div>';
+    : '<div class="empty-state">Пока нет добавленных матчей.</div>';
 }
 
 async function loadStatistics() {
