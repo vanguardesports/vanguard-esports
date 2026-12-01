@@ -2,501 +2,228 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Актуальные составы Vanguard Esports по Counter-Strike 2.">
-  <title>Составы — Vanguard Esports</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .rosters-page {
-      padding-top: 75px;
-      padding-bottom: 100px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Vanguard Esports — наши составы по Counter-Strike 2.">
+<title>TEAMS — VANGUARD ESPORTS</title>
 
-    .rosters-intro {
-      max-width: 760px;
-      margin-bottom: 55px;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    .rosters-intro h1 {
-      font-size: clamp(42px, 8vw, 76px);
-      line-height: 1;
-      letter-spacing: -3px;
-      margin: 18px 0;
-      font-weight: 900;
-    }
-
-    .rosters-intro p {
-      max-width: 650px;
-      color: #777;
-      line-height: 1.8;
-      font-size: 15px;
-    }
-
-    .roster-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .roster-card {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      padding: 30px;
-      background: #fff;
-      border: 1px solid #e5e5e5;
-      border-radius: 12px;
-      transition: border-color .2s, transform .2s;
-    }
-
-    .roster-card:hover {
-      border-color: #111;
-      transform: translateY(-3px);
-    }
-
-    .roster-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .roster-index {
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      color: #999;
-    }
-
-    .roster-status {
-      padding: 7px 10px;
-      background: #f2f2f2;
-      color: #444;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      border-radius: 3px;
-    }
-
-    .roster-card h2 {
-      margin: 28px 0 7px;
-      font-size: clamp(25px, 4vw, 36px);
-      line-height: 1.1;
-      letter-spacing: -1px;
-    }
-
-    .roster-subtitle {
-      min-height: 38px;
-      margin-bottom: 25px;
-      color: #888;
-      font-size: 12px;
-      line-height: 1.6;
-    }
-
-    .roster-players {
-      border-top: 1px solid #eaeaea;
-    }
-
-    .roster-player {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 15px 0;
-      border-bottom: 1px solid #eaeaea;
-    }
-
-    .roster-player a {
-      color: #111;
-      font-size: 14px;
-      font-weight: 800;
-      text-decoration: none;
-    }
-
-    .roster-player a:hover {
-      text-decoration: underline;
-    }
-
-    .player-role {
-      color: #888;
-      font-size: 9px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      text-align: right;
-    }
-
-    .roster-extra {
-      display: grid;
-      gap: 10px;
-      margin-top: auto;
-      padding-top: 23px;
-    }
-
-    .roster-extra p {
-      color: #777;
-      font-size: 12px;
-      line-height: 1.6;
-      margin: 0;
-    }
-
-    .roster-extra strong {
-      color: #111;
-    }
-
-    .open-slot {
-      color: #999;
-      font-style: italic;
-      font-size: 13px;
-    }
-
-    .roster-note {
-      margin-top: 35px;
-      padding: 27px 30px;
-      background: #f5f5f5;
-      border-radius: 10px;
-      color: #666;
-      font-size: 13px;
-      line-height: 1.9;
-    }
-
-    .roster-note strong {
-      color: #111;
-    }
-
-    .roster-cta {
-      margin-top: 55px;
-      padding: 40px;
-      background: #111;
-      color: #fff;
-      border-radius: 12px;
-    }
-
-    .roster-cta .section-label {
-      color: #999;
-    }
-
-    .roster-cta h2 {
-      margin: 15px 0 10px;
-      font-size: clamp(25px, 4vw, 36px);
-    }
-
-    .roster-cta p {
-      max-width: 600px;
-      color: #aaa;
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    .roster-cta a {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 13px 22px;
-      background: #fff;
-      color: #111;
-      border-radius: 5px;
-      font-size: 13px;
-      font-weight: 800;
-      text-decoration: none;
-    }
-
-    @media (max-width: 760px) {
-      .rosters-page {
-        padding-top: 45px;
-        padding-bottom: 65px;
-      }
-
-      .rosters-intro {
-        margin-bottom: 35px;
-      }
-
-      .rosters-intro h1 {
-        letter-spacing: -2px;
-      }
-
-      .roster-grid {
-        grid-template-columns: 1fr;
-        gap: 15px;
-      }
-
-      .roster-card {
-        padding: 23px;
-      }
-
-      .roster-subtitle {
-        min-height: auto;
-      }
-
-      .roster-cta {
-        padding: 27px;
-      }
-
-      .roster-note {
-        padding: 22px;
-      }
-    }
-  </style>
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
+
 <body>
 
+<div id="loader">
+    <div class="loader-logo">VANGUARD</div>
+    <div class="loader-caption">MORE THAN A TEAM</div>
+</div>
+
 <header class="header">
-  <div class="container header-inner">
-    <a href="index.html" class="logo">
-      <span class="logo-mark">VT</span>
-      <span class="logo-text">VANGUARD<small>ESPORTS</small></span>
+    <a href="index.html" class="brand">
+        <div class="brand-symbol">VT</div>
+        <div class="brand-name">VANGUARD<span>ESPORTS</span></div>
     </a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-
-    <nav class="navigation" id="navigation">
-      <a href="index.html">Главная</a>
-      <a href="teams.html" class="active">Составы</a>
-      <a href="matches.html">Матчи</a>
-      <a href="statistics.html">Статистика</a>
-      <a href="players.html">Игроки</a>
-      <a href="news.html">Новости</a>
-      <a href="awards.html">Награды</a>
-      <a href="about.html">О нас</a>
-      <a href="contacts.html">Контакты</a>
+    <nav class="navigation">
+        <a href="index.html">HOME</a>
+        <a href="teams.html">TEAMS</a>
+        <a href="matches.html">MATCHES</a>
+        <a href="news.html">NEWS</a>
+        <a href="about.html">ABOUT</a>
     </nav>
-  </div>
+
+    <a href="contacts.html" class="header-contact">CONTACT US ↗</a>
+    <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
 </header>
 
 <main>
 
-  <section class="container rosters-page">
+<!-- PAGE HERO -->
 
-    <div class="rosters-intro">
-      <div class="section-label">VANGUARD / ROSTERS</div>
-      <h1>НАШИ СОСТАВЫ.</h1>
-      <p>
-        Четыре соревновательных направления Vanguard Esports.
-        Каждый состав — часть общей системы развития организации
-        и достижения новых результатов в Counter-Strike 2.
-      </p>
+<section class="hero">
+    <div class="hero-background"></div>
+
+    <div class="hero-content">
+        <div class="hero-overline">
+            VANGUARD ESPORTS / COMPETITIVE DIVISIONS
+        </div>
+
+        <h1>OUR<br><span>TEAMS.</span></h1>
+
+        <p>
+            Four divisions. One organization.
+            Different paths. One ambition.
+        </p>
     </div>
 
-    <div class="roster-grid">
+    <div class="hero-index">02 / OUR TEAMS</div>
+    <div class="hero-scroll">EXPLORE ↓</div>
+</section>
 
-      <!-- MAIN -->
-      <article class="roster-card" id="main">
-        <div class="roster-top">
-          <span class="roster-index">01 / MAIN</span>
-          <span class="roster-status">АКТИВНЫЙ СОСТАВ</span>
+<!-- INTRO -->
+
+<section class="intro">
+    <div class="section-label">THE VANGUARD STRUCTURE</div>
+
+    <h2>ONE NAME.<br>FOUR <span>DIVISIONS.</span></h2>
+
+    <p>
+        Every roster represents a different stage of our competitive
+        journey. Together, they form Vanguard Esports.
+    </p>
+</section>
+
+<!-- ROSTERS -->
+
+<section class="teams-preview roster-section">
+
+    <div class="section-heading">
+        <div>
+            <div class="section-label">01 — COMPETITIVE STRUCTURE</div>
+            <h2>THE <span>ROSTERS</span></h2>
         </div>
-
-        <h2>Vanguard Main</h2>
-        <p class="roster-subtitle">Основное соревновательное направление · X Academy</p>
-
-        <div class="roster-players">
-          <div class="roster-player">
-            <a href="players.html#eerrrr">eerrrr</a>
-          </div>
-          <div class="roster-player">
-            <a href="players.html#marszak">marszak</a>
-          </div>
-          <div class="roster-player">
-            <a href="players.html#Bonus_0">Bonus_0</a>
-          </div>
-          <div class="roster-player">
-            <a href="players.html#Katanafire">Katanafire</a>
-            <span class="player-role">КАПИТАН</span>
-          </div>
-          <div class="roster-player">
-            <a href="players.html#dansik1">dansik1</a>
-          </div>
-        </div>
-
-        <div class="roster-extra">
-          <p><strong>Запасные:</strong> Whyallmute, R3vennnnn44</p>
-          <p><strong>Капитан:</strong> Katanafire</p>
-        </div>
-      </article>
-
-      <!-- ACADEMY -->
-      <article class="roster-card" id="academy">
-        <div class="roster-top">
-          <span class="roster-index">02 / ACADEMY</span>
-          <span class="roster-status">АКТИВНЫЙ СОСТАВ</span>
-        </div>
-
-        <h2>Vanguard Academy</h2>
-        <p class="roster-subtitle">Академическое соревновательное направление</p>
-
-        <div class="roster-players">
-          <div class="roster-player">
-            <a href="players.html#l1nex">l1nex</a>
-            <span class="player-role">КАПИТАН</span>
-          </div>
-          <div class="roster-player">
-            <a href="players.html#rodyaipoteka">rodyaipoteka</a>
-          </div>
-          <div class="roster-player">
-            <a href="players.html#QweeZ">QweeZ</a>
-          </div>
-          <div class="roster-player">
-            <a href="players.html#LunariX">LunariX</a>
-          </div>
-          <div class="roster-player">
-            <a href="players.html#ShArikS">ShArikS</a>
-          </div>
-        </div>
-
-        <div class="roster-extra">
-          <p><strong>Капитан:</strong> l1nex</p>
-          <p><strong>Запасные:</strong> не назначены</p>
-        </div>
-      </article>
-
-      <!-- JUNIOR -->
-      <article class="roster-card" id="junior">
-        <div class="roster-top">
-          <span class="roster-index">03 / JUNIOR</span>
-          <span class="roster-status">НАБОР / РАЗВИТИЕ</span>
-        </div>
-
-        <h2>Vanguard Junior</h2>
-        <p class="roster-subtitle">Молодёжное направление организации</p>
-
-        <div class="roster-players">
-          <div class="roster-player">
-            <a href="players.html#Sirovim">Sirovim</a>
-          </div>
-          <div class="roster-player">
-            <a href="players.html#Hhaakyyyuuu">Hhaakyyyuuu</a>
-          </div>
-          <div class="roster-player">
-            <a href="players.html#Marcelinex00">Marcelinex00</a>
-          </div>
-          <div class="roster-player">
-            <a href="players.html#dark3n">dark3n</a>
-          </div>
-          <div class="roster-player">
-            <span class="open-slot">Открытый слот</span>
-            <span class="player-role">5-Й ИГРОК</span>
-          </div>
-        </div>
-
-        <div class="roster-extra">
-          <p><strong>Капитан:</strong> пока не назначен</p>
-          <p><strong>Запасные:</strong> не назначены</p>
-        </div>
-      </article>
-
-      <!-- UNITED -->
-      <article class="roster-card" id="united">
-        <div class="roster-top">
-          <span class="roster-index">04 / UNITED</span>
-          <span class="roster-status">АКТИВНЫЙ СОСТАВ</span>
-        </div>
-
-        <h2>Vanguard United</h2>
-        <p class="roster-subtitle">Соревновательное направление организации</p>
-
-        <div class="roster-players">
-          <div class="roster-player">
-            <a href="players.html#Vanil4k">Vanil4k</a>
-            <span class="player-role">КАПИТАН</span>
-          </div>
-          <div class="roster-player">
-            <a href="players.html#hardp0wer">hardp0wer</a>
-          </div>
-          <div class="roster-player">
-            <a href="players.html#Hatr1">Hatr1</a>
-          </div>
-          <div class="roster-player">
-            <a href="players.html#Bloodik">Bloodik</a>
-          </div>
-          <div class="roster-player">
-            <a href="players.html#m1racle">m1racle</a>
-          </div>
-        </div>
-
-        <div class="roster-extra">
-          <p><strong>Запасные:</strong> Sos1ska, todoroki</p>
-          <p><strong>Капитан:</strong> Vanil4k</p>
-        </div>
-      </article>
-
     </div>
 
-    <div class="roster-note">
-      <strong>Принцип учёта статистики.</strong>
-      Статистика Vanguard учитывается только по официальным матчам.
-      История игрока сохраняется при переходах между составами.
-      Выступления в качестве стенд-ина также учитываются в личной карьере игрока.
-    </div>
+    <!-- MAIN -->
 
-    <div class="roster-cta">
-      <div class="section-label">VANGUARD ESPORTS</div>
-      <h2>Каждый игрок — часть истории.</h2>
-      <p>
-        Изучай индивидуальные показатели участников,
-        следи за результатами матчей и развитием составов.
-      </p>
-      <a href="players.html">Перейти к игрокам →</a>
-    </div>
+    <article class="new-roster">
+        <div class="new-roster-top">
+            <span>01 / MAIN DIVISION</span>
+            <span class="division-status">ACTIVE ROSTER</span>
+        </div>
 
-  </section>
+        <h3>VANGUARD <span>MAIN</span></h3>
+        <p class="division-description">
+            The primary competitive division of Vanguard Esports.
+        </p>
+
+        <div class="new-player-list">
+            <div class="new-player"><span>01</span> eerrrr</div>
+            <div class="new-player"><span>02</span> marszak</div>
+            <div class="new-player"><span>03</span> Bonus_0</div>
+            <div class="new-player captain"><span>04</span> Katanafire <small>CAPTAIN</small></div>
+            <div class="new-player"><span>05</span> dansik1</div>
+        </div>
+
+        <div class="new-roster-extra">
+            <p><strong>SUBSTITUTES</strong> Whyallmute / R3vennnnn44</p>
+            <p><strong>CAPTAIN</strong> Katanafire</p>
+        </div>
+    </article>
+
+    <!-- ACADEMY -->
+
+    <article class="new-roster">
+        <div class="new-roster-top">
+            <span>02 / DEVELOPMENT DIVISION</span>
+            <span class="division-status">ACTIVE ROSTER</span>
+        </div>
+
+        <h3>VANGUARD <span>ACADEMY</span></h3>
+        <p class="division-description">
+            Developing talent. Building the next generation.
+        </p>
+
+        <div class="new-player-list">
+            <div class="new-player captain"><span>01</span> l1nex <small>CAPTAIN</small></div>
+            <div class="new-player"><span>02</span> rodyaipoteka</div>
+            <div class="new-player"><span>03</span> QweeZ</div>
+            <div class="new-player"><span>04</span> LunariX</div>
+            <div class="new-player"><span>05</span> ShArikS</div>
+        </div>
+
+        <div class="new-roster-extra">
+            <p><strong>SUBSTITUTES</strong> Not assigned</p>
+            <p><strong>CAPTAIN</strong> l1nex</p>
+        </div>
+    </article>
+
+    <!-- JUNIOR -->
+
+    <article class="new-roster">
+        <div class="new-roster-top">
+            <span>03 / FUTURE GENERATION</span>
+            <span class="division-status recruitment">RECRUITMENT / DEVELOPMENT</span>
+        </div>
+
+        <h3>VANGUARD <span>JUNIOR</span></h3>
+        <p class="division-description">
+            The beginning of a competitive journey.
+        </p>
+
+        <div class="new-player-list">
+            <div class="new-player"><span>01</span> Sirovim</div>
+            <div class="new-player"><span>02</span> Hhaakyyyuuu</div>
+            <div class="new-player"><span>03</span> Marcelinex00</div>
+            <div class="new-player"><span>04</span> dark3n</div>
+            <div class="new-player open-player"><span>05</span> OPEN SLOT <small>RECRUITMENT</small></div>
+        </div>
+
+        <div class="new-roster-extra">
+            <p><strong>SUBSTITUTES</strong> Not assigned</p>
+            <p><strong>CAPTAIN</strong> Not assigned</p>
+        </div>
+    </article>
+
+    <!-- UNITED -->
+
+    <article class="new-roster">
+        <div class="new-roster-top">
+            <span>04 / COMPETITIVE DIVISION</span>
+            <span class="division-status">ACTIVE ROSTER</span>
+        </div>
+
+        <h3>VANGUARD <span>UNITED</span></h3>
+        <p class="division-description">
+            Another competitive chapter within Vanguard Esports.
+        </p>
+
+        <div class="new-player-list">
+            <div class="new-player captain"><span>01</span> Vanil4k <small>CAPTAIN</small></div>
+            <div class="new-player"><span>02</span> hardp0wer</div>
+            <div class="new-player"><span>03</span> Hatr1</div>
+            <div class="new-player"><span>04</span> Bloodik</div>
+            <div class="new-player"><span>05</span> m1racle</div>
+        </div>
+
+        <div class="new-roster-extra">
+            <p><strong>SUBSTITUTES</strong> Sos1ska / todoroki</p>
+            <p><strong>CAPTAIN</strong> Vanil4k</p>
+        </div>
+    </article>
+
+</section>
+
+<!-- PHILOSOPHY -->
+
+<section class="intro">
+    <div class="section-label">MORE THAN A TEAM</div>
+
+    <h2>BUILT TO<br><span>PROGRESS.</span></h2>
+
+    <p>
+        Four divisions. Shared values.
+        One organization moving forward together.
+    </p>
+</section>
 
 </main>
 
 <footer class="footer">
-  <div class="container">
-    <div class="footer-main">
-      <div class="footer-brand">
-        <a href="index.html" class="logo">
-          <span class="logo-mark">VT</span>
-          <span class="logo-text">VANGUARD<small>ESPORTS</small></span>
-        </a>
-        <p>More Than A Team.</p>
-      </div>
-
-      <div class="footer-links">
-        <a href="teams.html">Составы</a>
-        <a href="matches.html">Матчи</a>
-        <a href="statistics.html">Статистика</a>
-        <a href="players.html">Игроки</a>
-        <a href="news.html">Новости</a>
-        <a href="awards.html">Награды</a>
-        <a href="about.html">О нас</a>
-        <a href="contacts.html">Контакты</a>
-      </div>
-    </div>
+    <div class="footer-brand">VANGUARD<span> ESPORTS</span></div>
+    <p>MORE THAN A TEAM.</p>
 
     <div class="footer-bottom">
-      <p>© 2026 Vanguard Esports. All rights reserved.</p>
-      <span>MORE THAN A TEAM</span>
+        <span>© 2026 VANGUARD ESPORTS</span>
+        <span>BUILT WITH AMBITION.</span>
     </div>
-  </div>
 </footer>
 
-<script>
-  const menuToggle = document.getElementById("menuToggle");
-  const navigation = document.getElementById("navigation");
-
-  if (menuToggle && navigation) {
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navigation.classList.toggle("open");
-      menuToggle.classList.toggle("active", isOpen);
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    navigation.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        navigation.classList.remove("open");
-        menuToggle.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
-    });
-  }
-</script>
+<script src="assets/js/main.js"></script>
 
 </body>
 </html>
