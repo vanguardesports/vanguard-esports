@@ -130,6 +130,11 @@
       letter-spacing: .5px;
     }
 
+    .match-status.technical {
+      background: #111;
+      color: #fff;
+    }
+
     .match-versus {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -193,6 +198,20 @@
       font-size: 10px;
       font-weight: 800;
       margin-left: 5px;
+    }
+
+    .technical-notice {
+      margin-top: 22px;
+      padding: 15px;
+      background: #f3f3f3;
+      border-radius: 6px;
+      color: #555;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .technical-notice strong {
+      color: #111;
     }
 
     .match-details {
@@ -618,8 +637,16 @@
     return value + suffix;
   }
 
-  function getSeriesResult(result) {
-    const parts = String(result).split(":").map(Number);
+  function getSeriesResult(match) {
+    if (match.technical_result === "win") {
+      return "ТЕХНИЧЕСКАЯ ПОБЕДА";
+    }
+
+    if (match.technical_result === "loss") {
+      return "ТЕХНИЧЕСКОЕ ПОРАЖЕНИЕ";
+    }
+
+    const parts = String(match.series_result).split(":").map(Number);
 
     if (parts.length !== 2 || parts.some(Number.isNaN)) {
       return "ЗАВЕРШЁН";
@@ -752,7 +779,7 @@
           document.createTextNode(map.mvp)
         );
 
-        if (mvpPlayer && mvpPlayer.rating !== null) {
+        if (mvpPlayer && mvpPlayer.rating !== null && mvpPlayer.rating !== undefined) {
           mvpLine.appendChild(
             document.createTextNode(" · Rating " + mvpPlayer.rating)
           );
@@ -790,6 +817,8 @@
     card.dataset.team = match.team;
     card.dataset.status = "completed";
 
+    const isTechnical = Boolean(match.technical_result);
+
     const top = createElement("div", "match-card-top");
 
     let eventText = `${match.tournament || "Турнир"} · ${match.stage || "Матч"}`;
@@ -798,14 +827,19 @@
       eventText += " · " + formatDate(match.date);
     }
 
+    if (match.time) {
+      eventText += " · " + match.time + " МСК";
+    }
+
     top.appendChild(createElement("span", "match-event", eventText));
 
-    const result = getSeriesResult(match.series_result);
-
-    top.appendChild(
-      createElement("span", "match-status", result)
+    const status = createElement(
+      "span",
+      isTechnical ? "match-status technical" : "match-status",
+      getSeriesResult(match)
     );
 
+    top.appendChild(status);
     card.appendChild(top);
 
     const versus = createElement("div", "match-versus");
@@ -824,61 +858,86 @@
 
     card.appendChild(versus);
 
-    const meta = createElement(
-      "div",
-      "match-meta",
-      "Состав: " + match.team + " · " + (match.stage || "Официальный матч")
+    const metaText =
+      "Состав: " + match.team + " · " +
+      (match.stage || "Официальный матч");
+
+    card.appendChild(
+      createElement("div", "match-meta", metaText)
     );
 
-    card.appendChild(meta);
+    const maps = Array.isArray(match.maps) ? match.maps : [];
 
-    const mapResults = createElement("div", "map-results");
+    if (maps.length > 0) {
+      const mapResults = createElement("div", "map-results");
 
-    (match.maps || []).forEach(map => {
-      const line = createElement("div", "map-result");
-      const name = createElement("span", "map-result-name", map.name);
+      maps.forEach(map => {
+        const line = createElement("div", "map-result");
+        const name = createElement("span", "map-result-name", map.name);
 
-      if (map.technical) {
-        name.appendChild(
-          createElement("span", "map-technical", "ТЕХНИЧЕСКАЯ")
+        if (map.technical) {
+          name.appendChild(
+            createElement("span", "map-technical", "ТЕХНИЧЕСКАЯ")
+          );
+        }
+
+        line.appendChild(name);
+
+        let scoreText = map.score || "—";
+
+        if (map.technical) {
+          scoreText += " · Технический результат";
+        } else if (map.result === "win") {
+          scoreText += " · Победа";
+        } else if (map.result === "loss") {
+          scoreText += " · Поражение";
+        }
+
+        line.appendChild(
+          createElement("strong", "", scoreText)
         );
-      }
 
-      line.appendChild(name);
+        mapResults.appendChild(line);
+      });
 
-      let scoreText = map.score || "—";
+      card.appendChild(mapResults);
+    }
 
-      if (map.technical) {
-        scoreText += " · Технический результат";
-      } else if (map.result === "win") {
-        scoreText += " · Победа";
-      } else if (map.result === "loss") {
-        scoreText += " · Поражение";
-      }
+    if (isTechnical) {
+      const technicalNotice = createElement("div", "technical-notice");
 
-      line.appendChild(
-        createElement("strong", "", scoreText)
+      technicalNotice.appendChild(
+        createElement("strong", "", "Технический результат. ")
       );
 
-      mapResults.appendChild(line);
-    });
+      technicalNotice.appendChild(
+        document.createTextNode(
+          match.technical_result === "win"
+            ? "Vanguard Esports получила техническую победу. Индивидуальная статистика и сыгранные карты отсутствуют."
+            : "Vanguard Esports получила техническое поражение. Индивидуальная статистика и сыгранные карты отсутствуют."
+        )
+      );
 
-    card.appendChild(mapResults);
+      card.appendChild(technicalNotice);
+    }
 
-    const matchDetails = createElement("details", "match-details");
-    const matchSummary = createElement(
-      "summary",
-      "",
-      "Открыть статистику по картам"
-    );
+    if (maps.length > 0) {
+      const matchDetails = createElement("details", "match-details");
 
-    matchDetails.appendChild(matchSummary);
+      const matchSummary = createElement(
+        "summary",
+        "",
+        "Открыть статистику по картам"
+      );
 
-    (match.maps || []).forEach(map => {
-      matchDetails.appendChild(createMapDetails(map));
-    });
+      matchDetails.appendChild(matchSummary);
 
-    card.appendChild(matchDetails);
+      maps.forEach(map => {
+        matchDetails.appendChild(createMapDetails(map));
+      });
+
+      card.appendChild(matchDetails);
+    }
 
     return card;
   }
