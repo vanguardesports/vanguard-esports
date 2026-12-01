@@ -4,11 +4,789 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#090909">
   <meta name="description" content="Vanguard Esports — независимая киберспортивная организация по Counter-Strike 2. More Than A Team.">
   <title>Vanguard Esports — More Than A Team</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    :root {
+      --v-black: #090909;
+      --v-dark: #111;
+      --v-gray: #777;
+      --v-light: #f5f5f5;
+      --v-border: #e8e8e8;
+    }
+
+    body {
+      background: #fff;
+    }
+
+    /* HERO */
+
+    .home-hero {
+      min-height: 700px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 75% 45%, rgba(255,255,255,.09), transparent 38%),
+        linear-gradient(120deg, #080808 0%, #111 55%, #080808 100%);
+      color: #fff;
+    }
+
+    .home-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 55px 55px;
+      pointer-events: none;
+      mask-image: linear-gradient(to right, black, transparent 95%);
+    }
+
+    .home-hero::after {
+      content: "V";
+      position: absolute;
+      right: -35px;
+      top: 50%;
+      transform: translateY(-53%);
+      font-size: clamp(400px, 65vw, 850px);
+      font-weight: 950;
+      line-height: .8;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,.065);
+      pointer-events: none;
+    }
+
+    .home-hero .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      padding: 100px 0;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #aaa;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+
+    .hero-label::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: #fff;
+    }
+
+    .hero-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 78px;
+      height: 78px;
+      margin: 35px 0 25px;
+      border: 1px solid rgba(255,255,255,.65);
+      font-size: 31px;
+      font-weight: 950;
+      letter-spacing: -3px;
+    }
+
+    .home-hero h1 {
+      max-width: 900px;
+      margin: 0;
+      font-size: clamp(46px, 8vw, 100px);
+      line-height: .94;
+      letter-spacing: -5px;
+      font-weight: 950;
+    }
+
+    .hero-subtitle {
+      margin: 24px 0 0;
+      color: #aaa;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 7px;
+    }
+
+    .hero-description {
+      max-width: 470px;
+      margin-top: 30px;
+      color: #999;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 35px;
+    }
+
+    .hero-actions a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 1px solid #fff;
+      font-size: 11px;
+      font-weight: 900;
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .hero-actions .primary {
+      background: #fff;
+      color: #090909;
+    }
+
+    .hero-actions .primary:hover {
+      background: #ddd;
+      border-color: #ddd;
+    }
+
+    .hero-actions .secondary {
+      color: #fff;
+    }
+
+    .hero-actions .secondary:hover {
+      background: #fff;
+      color: #090909;
+    }
+
+    .hero-bottom {
+      position: absolute;
+      bottom: 28px;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      color: #777;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    /* COMMON */
+
+    .home-section {
+      padding: 100px 0;
+    }
+
+    .home-heading {
+      max-width: 650px;
+      margin-bottom: 45px;
+    }
+
+    .home-label {
+      display: inline-block;
+      color: #888;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 2.5px;
+    }
+
+    .home-heading h2 {
+      margin: 14px 0;
+      color: #111;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      font-weight: 950;
+    }
+
+    .home-heading p {
+      max-width: 550px;
+      margin: 0;
+      color: #888;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* NUMBERS */
+
+    .home-numbers {
+      padding: 65px 0;
+      background: #fff;
+      border-bottom: 1px solid var(--v-border);
+    }
+
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--v-border);
+    }
+
+    .number-item {
+      padding: 30px 25px;
+      border-right: 1px solid var(--v-border);
+    }
+
+    .number-item:last-child {
+      border-right: 0;
+    }
+
+    .number-item strong {
+      display: block;
+      color: #111;
+      font-size: clamp(34px, 5vw, 52px);
+      line-height: 1;
+      font-weight: 950;
+      letter-spacing: -2px;
+    }
+
+    .number-item span {
+      display: block;
+      margin-top: 12px;
+      color: #888;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+
+    /* TEAMS */
+
+    .home-teams {
+      background: #f7f7f7;
+    }
+
+    .home-teams .home-heading {
+      margin-bottom: 38px;
+    }
+
+    .teams-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .team-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 260px;
+      padding: 30px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      color: #111;
+      text-decoration: none;
+      transition: .25s;
+    }
+
+    .team-card::after {
+      content: "";
+      position: absolute;
+      right: -20px;
+      bottom: -75px;
+      width: 190px;
+      height: 190px;
+      border: 1px solid rgba(0,0,0,.055);
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+
+    .team-card:hover {
+      border-color: #111;
+      transform: translateY(-4px);
+    }
+
+    .team-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .team-label {
+      color: #888;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .team-number {
+      color: #bbb;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .team-card h3 {
+      position: relative;
+      z-index: 1;
+      margin: 32px 0 5px;
+      font-size: clamp(23px, 3vw, 34px);
+      line-height: 1.1;
+      font-weight: 950;
+      letter-spacing: -1px;
+    }
+
+    .team-subtitle {
+      color: #888;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .team-players {
+      position: relative;
+      z-index: 1;
+      margin: 20px 0 0;
+      color: #777;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .team-status {
+      position: relative;
+      z-index: 1;
+      margin-top: 9px;
+      color: #888;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .team-link {
+      position: relative;
+      z-index: 1;
+      margin-top: auto;
+      padding-top: 24px;
+      color: #111;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .teams-more {
+      margin-top: 30px;
+    }
+
+    .home-text-link {
+      display: inline-block;
+      color: #111;
+      font-size: 12px;
+      font-weight: 900;
+      text-decoration: none;
+      border-bottom: 1px solid #111;
+      padding-bottom: 6px;
+    }
+
+    .home-text-link:hover {
+      color: #777;
+      border-color: #777;
+    }
+
+    /* ABOUT */
+
+    .home-about {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    .about-side {
+      padding-top: 10px;
+    }
+
+    .about-side .home-label {
+      margin-bottom: 20px;
+    }
+
+    .about-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 110px;
+      height: 110px;
+      background: #090909;
+      color: #fff;
+      font-size: 42px;
+      font-weight: 950;
+      letter-spacing: -4px;
+    }
+
+    .about-content h2 {
+      margin: 0 0 24px;
+      color: #111;
+      font-size: clamp(34px, 5vw, 55px);
+      line-height: 1;
+      letter-spacing: -2px;
+      font-weight: 950;
+    }
+
+    .about-content p {
+      color: #777;
+      font-size: 14px;
+      line-height: 2;
+      margin: 0 0 17px;
+    }
+
+    .about-content .home-text-link {
+      margin-top: 15px;
+    }
+
+    /* PRINCIPLES */
+
+    .home-principles {
+      background: #090909;
+      color: #fff;
+    }
+
+    .home-principles .home-heading h2 {
+      color: #fff;
+    }
+
+    .home-principles .home-heading p {
+      color: #888;
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--home-line);
+      border-bottom: 1px solid var(--home-line);
+    }
+
+    .principle {
+      padding: 30px 25px 35px 0;
+      border-right: 1px solid var(--home-line);
+    }
+
+    .principle:not(:first-child) {
+      padding-left: 25px;
+    }
+
+    .principle:last-child {
+      border-right: 0;
+    }
+
+    .principle-number {
+      color: #666;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .principle h3 {
+      margin: 30px 0 12px;
+      color: #fff;
+      font-size: 21px;
+      font-weight: 900;
+    }
+
+    .principle p {
+      max-width: 290px;
+      margin: 0;
+      color: #888;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    /* EXPLORE */
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .quick-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 190px;
+      padding: 23px;
+      border: 1px solid var(--v-border);
+      color: #111;
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .quick-card:hover {
+      border-color: #111;
+      background: #f8f8f8;
+    }
+
+    .quick-card h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 950;
+    }
+
+    .quick-card p {
+      margin: 13px 0 25px;
+      color: #888;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .quick-card span {
+      margin-top: auto;
+      color: #111;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    /* FINAL */
+
+    .home-final {
+      padding: 90px 0;
+      background: #f5f5f5;
+    }
+
+    .final-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .final-inner h2 {
+      max-width: 650px;
+      margin: 14px 0;
+      color: #111;
+      font-size: clamp(35px, 6vw, 65px);
+      line-height: .98;
+      letter-spacing: -3px;
+      font-weight: 950;
+    }
+
+    .final-inner p {
+      max-width: 480px;
+      color: #888;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .final-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      min-height: 52px;
+      padding: 0 25px;
+      background: #090909;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .final-button:hover {
+      background: #333;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      background: #090909;
+      color: #fff;
+    }
+
+    .footer .logo-text {
+      color: #fff;
+    }
+
+    .footer-brand p {
+      color: #777;
+    }
+
+    .footer-links a {
+      color: #aaa;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      border-top-color: rgba(255,255,255,.12);
+    }
+
+    .footer-bottom p,
+    .footer-bottom span {
+      color: #777;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .home-hero {
+        min-height: 620px;
+      }
+
+      .numbers-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .number-item:nth-child(2) {
+        border-right: 0;
+      }
+
+      .number-item:nth-child(-n+2) {
+        border-bottom: 1px solid var(--v-border);
+      }
+
+      .home-about {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .about-side {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+      }
+
+      .about-mark {
+        width: 80px;
+        height: 80px;
+        font-size: 31px;
+      }
+
+      .quick-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .final-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .home-hero {
+        min-height: 610px;
+      }
+
+      .home-hero::after {
+        right: -100px;
+        font-size: 480px;
+      }
+
+      .hero-content {
+        padding: 80px 0;
+      }
+
+      .hero-mark {
+        width: 65px;
+        height: 65px;
+        font-size: 26px;
+      }
+
+      .home-hero h1 {
+        font-size: clamp(43px, 12vw, 65px);
+        letter-spacing: -3px;
+      }
+
+      .hero-subtitle {
+        font-size: 10px;
+        letter-spacing: 5px;
+      }
+
+      .hero-description {
+        font-size: 13px;
+      }
+
+      .hero-bottom {
+        font-size: 8px;
+        letter-spacing: 1px;
+      }
+
+      .home-section {
+        padding: 70px 0;
+      }
+
+      .home-heading {
+        margin-bottom: 30px;
+      }
+
+      .home-heading h2 {
+        font-size: 35px;
+      }
+
+      .number-item {
+        padding: 24px 17px;
+      }
+
+      .number-item strong {
+        font-size: 38px;
+      }
+
+      .number-item span {
+        font-size: 10px;
+      }
+
+      .teams-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .team-card {
+        min-height: 245px;
+        padding: 25px;
+      }
+
+      .principles-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .principle,
+      .principle:not(:first-child) {
+        padding: 25px 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--home-line);
+      }
+
+      .principle:last-child {
+        border-bottom: 0;
+      }
+
+      .principle h3 {
+        margin-top: 18px;
+      }
+
+      .quick-grid {
+        gap: 9px;
+      }
+
+      .quick-card {
+        min-height: 175px;
+        padding: 17px;
+      }
+
+      .quick-card h3 {
+        font-size: 15px;
+      }
+
+      .quick-card p {
+        font-size: 11px;
+      }
+
+      .final-inner h2 {
+        font-size: 42px;
+        letter-spacing: -2px;
+      }
+
+      .home-final {
+        padding: 70px 0;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
 <header class="header">
@@ -41,237 +819,311 @@
 <main>
 
   <!-- HERO -->
-  <section class="hero home-hero">
+
+  <section class="home-hero">
     <div class="container">
       <div class="hero-content">
-        <span class="hero-label">COUNTER-STRIKE 2 ORGANIZATION</span>
+        <span class="hero-label">INDEPENDENT ESPORTS ORGANIZATION</span>
+
         <div class="hero-mark">VT</div>
-        <h1>VANGUARD ESPORTS</h1>
+
+        <h1>VANGUARD<br>ESPORTS.</h1>
+
         <p class="hero-subtitle">MORE THAN A TEAM</p>
 
+        <p class="hero-description">
+          Независимая киберспортивная организация,
+          объединяющая игроков, развивающая таланты
+          и создающая собственную историю в Counter-Strike 2.
+        </p>
+
         <div class="hero-actions">
-          <a href="teams.html" class="btn btn-primary">Наши составы</a>
-          <a href="matches.html" class="btn btn-outline">Матчи организации</a>
+          <a href="teams.html" class="primary">НАШИ СОСТАВЫ</a>
+          <a href="about.html" class="secondary">ОБ ОРГАНИЗАЦИИ</a>
         </div>
       </div>
     </div>
+
+    <div class="container hero-bottom">
+      <span>VANGUARD ESPORTS / 2026</span>
+      <span>MORE THAN A TEAM.</span>
+    </div>
   </section>
 
-  <!-- ORGANIZATION NUMBERS -->
-  <section class="section home-numbers">
-    <div class="container">
-      <div class="section-heading">
-        <span class="section-label">VANGUARD ESPORTS</span>
-        <h2>Организация в цифрах</h2>
-        <p>Основные показатели нашей организации</p>
-      </div>
+  <!-- NUMBERS -->
 
-      <div class="stats">
-        <div class="stat-card">
+  <section class="home-numbers">
+    <div class="container">
+      <div class="numbers-grid">
+        <div class="number-item">
           <strong>04</strong>
-          <span>Состава</span>
+          <span>СОСТАВА ОРГАНИЗАЦИИ</span>
         </div>
-        <div class="stat-card">
+
+        <div class="number-item">
           <strong>19</strong>
-          <span>Основных игроков</span>
+          <span>ИГРОКОВ ОСНОВНЫХ СОСТАВОВ</span>
         </div>
-        <div class="stat-card">
-          <strong>04</strong>
-          <span>Турнира в истории</span>
+
+        <div class="number-item">
+          <strong>2026</strong>
+          <span>ГОД ОСНОВАНИЯ</span>
         </div>
-        <div class="stat-card">
+
+        <div class="number-item">
           <strong>01</strong>
-          <span>Чемпионский титул</span>
+          <span>ОБЩАЯ ОРГАНИЗАЦИЯ И ЦЕЛЬ</span>
         </div>
       </div>
     </div>
   </section>
 
   <!-- TEAMS -->
-  <section class="section home-teams">
+
+  <section class="home-section home-teams">
     <div class="container">
-      <div class="section-heading">
-        <span class="section-label">OUR ROSTERS</span>
-        <h2>Составы Vanguard</h2>
-        <p>Четыре направления. Одна организация.</p>
+
+      <div class="home-heading">
+        <span class="home-label">OUR ROSTERS / VANGUARD</span>
+        <h2>Одна организация.<br>Четыре направления.</h2>
+        <p>
+          Каждый состав — часть общей структуры Vanguard.
+          Разные задачи, единые принципы и стремление к развитию.
+        </p>
       </div>
 
       <div class="teams-grid">
 
         <a href="teams.html" class="team-card">
-          <span class="card-label">MAIN ROSTER</span>
+          <div class="team-card-top">
+            <span class="team-label">MAIN ROSTER</span>
+            <span class="team-number">01 / 04</span>
+          </div>
+
           <h3>Vanguard Main</h3>
           <span class="team-subtitle">X Academy</span>
-          <p>eerrrr · marszak · Bonus_0 · Katanafire · dansik1</p>
-          <span class="card-link">Смотреть состав →</span>
-        </a>
 
-        <a href="teams.html" class="team-card">
-          <span class="card-label">ACADEMY</span>
-          <h3>Vanguard Academy</h3>
-          <p>l1nex · rodyaipoteka · QweeZ · LunariX · ShArikS</p>
-          <span class="card-link">Смотреть состав →</span>
-        </a>
-
-        <a href="teams.html" class="team-card">
-          <span class="card-label">JUNIOR</span>
-          <h3>Vanguard Junior</h3>
-          <p>Sirovim · Hhaakyyyuuu · Marcelinex00 · dark3n</p>
-          <span class="team-status">Открыт один слот</span>
-          <span class="card-link">Смотреть состав →</span>
-        </a>
-
-        <a href="teams.html" class="team-card">
-          <span class="card-label">COMPETITIVE ROSTER</span>
-          <h3>Vanguard United</h3>
-          <p>Vanil4k · hardp0wer · Hatr1 · Bloodik · m1racle</p>
-          <span class="card-link">Смотреть состав →</span>
-        </a>
-
-      </div>
-
-      <div class="section-more">
-        <a href="teams.html" class="text-link">Все составы организации →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- RESULTS -->
-  <section class="section home-results">
-    <div class="container">
-      <div class="section-heading">
-        <span class="section-label">MATCH HISTORY</span>
-        <h2>Последние результаты</h2>
-        <p>Официальные матчи Vanguard Esports</p>
-      </div>
-
-      <div class="matches-list">
-
-        <div class="match">
-          <div class="match-info">
-            <span class="match-tournament">EGX LEAGUE · 1/4 ФИНАЛА</span>
-            <h3>Vanguard United <span>vs</span> ONYX</h3>
-            <p>29 ноября 2026</p>
-          </div>
-          <div class="match-result">
-            <strong>2 : 1</strong>
-            <span>Победа · Выход в полуфинал</span>
-          </div>
-        </div>
-
-        <div class="match">
-          <div class="match-info">
-            <span class="match-tournament">NLK LEAGUE · 1/4 ФИНАЛА</span>
-            <h3>Vanguard Academy <span>vs</span> Veil Team</h3>
-            <p>Nuke 5:13 · Anubis 8:13</p>
-          </div>
-          <div class="match-result">
-            <strong>0 : 2</strong>
-            <span>Поражение</span>
-          </div>
-        </div>
-
-        <div class="match">
-          <div class="match-info">
-            <span class="match-tournament">NLK LEAGUE · 1/8 ФИНАЛА</span>
-            <h3>Vanguard Academy <span>vs</span> FGS Academy</h3>
-            <p>Ancient 13:1 · Mirage 13:0</p>
-          </div>
-          <div class="match-result">
-            <strong>2 : 0</strong>
-            <span>Победа · Вторая карта техническая</span>
-          </div>
-        </div>
-
-        <div class="match">
-          <div class="match-info">
-            <span class="match-tournament">NLK LEAGUE · 1/8 ФИНАЛА</span>
-            <h3>Vanguard United <span>vs</span> Viel Team</h3>
-            <p>Cache 7:13 · Anubis 4:13</p>
-          </div>
-          <div class="match-result">
-            <strong>0 : 2</strong>
-            <span>Поражение</span>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="section-more">
-        <a href="matches.html" class="text-link">Все матчи и турниры →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ACHIEVEMENT -->
-  <section class="section home-achievement">
-    <div class="container">
-      <div class="achievement">
-        <div class="achievement-content">
-          <span class="section-label">OUR ACHIEVEMENT</span>
-          <h2>Первые большие победы</h2>
-          <p class="achievement-title">TET EPL — 1 PLACE</p>
-          <p>
-            Vanguard Main занял первое место на турнире TET EPL
-            1 ноября 2026 года. Это один из первых значимых
-            результатов организации.
+          <p class="team-players">
+            eerrrr · marszak · Bonus_0 · Katanafire · dansik1
           </p>
-          <a href="awards.html" class="btn btn-primary">Все достижения</a>
-        </div>
+
+          <span class="team-link">СМОТРЕТЬ СОСТАВ →</span>
+        </a>
+
+        <a href="teams.html" class="team-card">
+          <div class="team-card-top">
+            <span class="team-label">ACADEMY</span>
+            <span class="team-number">02 / 04</span>
+          </div>
+
+          <h3>Vanguard Academy</h3>
+
+          <p class="team-players">
+            l1nex · rodyaipoteka · QweeZ · LunariX · ShArikS
+          </p>
+
+          <span class="team-link">СМОТРЕТЬ СОСТАВ →</span>
+        </a>
+
+        <a href="teams.html" class="team-card">
+          <div class="team-card-top">
+            <span class="team-label">JUNIOR</span>
+            <span class="team-number">03 / 04</span>
+          </div>
+
+          <h3>Vanguard Junior</h3>
+
+          <p class="team-players">
+            Sirovim · Hhaakyyyuuu · Marcelinex00 · dark3n
+          </p>
+
+          <span class="team-status">ОТКРЫТ ОДИН СЛОТ</span>
+
+          <span class="team-link">СМОТРЕТЬ СОСТАВ →</span>
+        </a>
+
+        <a href="teams.html" class="team-card">
+          <div class="team-card-top">
+            <span class="team-label">COMPETITIVE ROSTER</span>
+            <span class="team-number">04 / 04</span>
+          </div>
+
+          <h3>Vanguard United</h3>
+
+          <p class="team-players">
+            Vanil4k · hardp0wer · Hatr1 · Bloodik · m1racle
+          </p>
+
+          <span class="team-link">СМОТРЕТЬ СОСТАВ →</span>
+        </a>
+
       </div>
-    </div>
-  </section>
 
-  <!-- QUICK LINKS -->
-  <section class="section home-sections">
-    <div class="container">
-      <div class="section-heading">
-        <span class="section-label">EXPLORE VANGUARD</span>
-        <h2>Исследуй Vanguard</h2>
-        <p>Всё об организации в одном месте</p>
+      <div class="teams-more">
+        <a href="teams.html" class="home-text-link">ВСЕ СОСТАВЫ ОРГАНИЗАЦИИ →</a>
       </div>
 
-      <div class="quick-grid">
-        <a href="statistics.html" class="quick-card">
-          <h3>Статистика</h3>
-          <p>Индивидуальные и командные показатели</p>
-          <span>Открыть раздел →</span>
-        </a>
-
-        <a href="players.html" class="quick-card">
-          <h3>Игроки</h3>
-          <p>Участники и персональные профили</p>
-          <span>Открыть раздел →</span>
-        </a>
-
-        <a href="news.html" class="quick-card">
-          <h3>Новости</h3>
-          <p>События и обновления организации</p>
-          <span>Открыть раздел →</span>
-        </a>
-
-        <a href="awards.html" class="quick-card">
-          <h3>Награды</h3>
-          <p>Турнирные достижения и титулы</p>
-          <span>Открыть раздел →</span>
-        </a>
-      </div>
     </div>
   </section>
 
   <!-- ABOUT -->
-  <section class="section home-about-section">
+
+  <section class="home-section">
     <div class="container">
+
       <div class="home-about">
-        <span class="section-label">WHO WE ARE</span>
-        <h2>More Than A Team.</h2>
+
+        <div class="about-side">
+          <div>
+            <span class="home-label">ESTABLISHED 2026</span>
+          </div>
+
+          <div class="about-mark">VT</div>
+        </div>
+
+        <div class="about-content">
+          <h2>More Than<br>A Team.</h2>
+
+          <p>
+            Vanguard Esports — независимая киберспортивная
+            организация по Counter-Strike 2.
+          </p>
+
+          <p>
+            Мы строим не просто игровые составы, а единую
+            систему, в которой игроки могут развиваться,
+            получать поддержку и становиться частью
+            чего-то большего.
+          </p>
+
+          <p>
+            Для нас Vanguard — это ответственность,
+            командная работа, дисциплина и постоянное
+            движение вперёд.
+          </p>
+
+          <a href="about.html" class="home-text-link">
+            УЗНАТЬ БОЛЬШЕ О VANGUARD →
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+
+  <section class="home-section home-principles">
+    <div class="container">
+
+      <div class="home-heading">
+        <span class="home-label">OUR IDENTITY</span>
+        <h2>Больше, чем просто команда.</h2>
         <p>
-          Vanguard Esports — независимая киберспортивная организация,
-          развивающая составы по Counter-Strike 2.
-          Мы создаём условия для роста игроков, развиваем командную
-          структуру и стремимся к новым соревновательным вершинам.
+          Основа Vanguard — не только игра.
+          Это люди, принципы и общая работа.
         </p>
-        <a href="about.html" class="text-link">Подробнее об организации →</a>
+      </div>
+
+      <div class="principles-grid">
+
+        <div class="principle">
+          <span class="principle-number">01 / DEVELOPMENT</span>
+          <h3>Развитие</h3>
+          <p>
+            Создаём условия для роста игроков,
+            совершенствования навыков и раскрытия потенциала.
+          </p>
+        </div>
+
+        <div class="principle">
+          <span class="principle-number">02 / UNITY</span>
+          <h3>Единство</h3>
+          <p>
+            Все составы и участники являются частью
+            одной организации и работают ради общей цели.
+          </p>
+        </div>
+
+        <div class="principle">
+          <span class="principle-number">03 / DISCIPLINE</span>
+          <h3>Дисциплина</h3>
+          <p>
+            Ответственность, системная работа и уважение
+            к каждому участнику — основа нашей структуры.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPLORE -->
+
+  <section class="home-section">
+    <div class="container">
+
+      <div class="home-heading">
+        <span class="home-label">EXPLORE VANGUARD</span>
+        <h2>Исследуй организацию.</h2>
+        <p>
+          Всё, что нужно знать о Vanguard Esports,
+          в официальных разделах нашего сайта.
+        </p>
+      </div>
+
+      <div class="quick-grid">
+
+        <a href="players.html" class="quick-card">
+          <h3>Игроки</h3>
+          <p>Участники организации и их персональные страницы.</p>
+          <span>ОТКРЫТЬ РАЗДЕЛ →</span>
+        </a>
+
+        <a href="statistics.html" class="quick-card">
+          <h3>Статистика</h3>
+          <p>Индивидуальные и командные показатели.</p>
+          <span>ОТКРЫТЬ РАЗДЕЛ →</span>
+        </a>
+
+        <a href="news.html" class="quick-card">
+          <h3>Новости</h3>
+          <p>Официальные объявления и события Vanguard.</p>
+          <span>ОТКРЫТЬ РАЗДЕЛ →</span>
+        </a>
+
+        <a href="awards.html" class="quick-card">
+          <h3>Награды</h3>
+          <p>Достижения и история организации.</p>
+          <span>ОТКРЫТЬ РАЗДЕЛ →</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+
+  <section class="home-final">
+    <div class="container">
+      <div class="final-inner">
+
+        <div>
+          <span class="home-label">BECOME A PART OF VANGUARD</span>
+
+          <h2>Твоя история<br>может начаться здесь.</h2>
+
+          <p>
+            Vanguard Esports продолжает развиваться.
+            Следи за организацией, знакомься с составами
+            и оставайся частью нашего пути.
+          </p>
+        </div>
+
+        <a href="contacts.html" class="final-button">
+          СВЯЗАТЬСЯ С НАМИ →
+        </a>
+
       </div>
     </div>
   </section>
@@ -280,6 +1132,7 @@
 
 <footer class="footer">
   <div class="container">
+
     <div class="footer-main">
       <div class="footer-brand">
         <a href="index.html" class="logo">
@@ -305,6 +1158,7 @@
       <p>© 2026 Vanguard Esports. All rights reserved.</p>
       <span>MORE THAN A TEAM</span>
     </div>
+
   </div>
 </footer>
 
@@ -315,6 +1169,7 @@
   if (menuToggle && navigation) {
     menuToggle.addEventListener("click", () => {
       const isOpen = navigation.classList.toggle("open");
+
       menuToggle.classList.toggle("active", isOpen);
       menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
