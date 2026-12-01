@@ -5,13 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Трофеи, достижения и турнирная история Vanguard Esports.">
+  <meta name="description" content="Достижения и история выступлений Vanguard Esports.">
   <title>Достижения — Vanguard Esports</title>
   <link rel="stylesheet" href="style.css">
 
   <style>
     .awards-page {
-      padding: 80px 0;
+      padding: 80px 0 100px;
     }
 
     .awards-intro {
@@ -21,18 +21,20 @@
 
     .awards-intro h1 {
       font-size: clamp(42px, 7vw, 76px);
-      line-height: 1.05;
+      line-height: 1.02;
+      letter-spacing: -3px;
       margin: 18px 0;
     }
 
     .awards-intro p {
       color: #666;
       font-size: 17px;
-      line-height: 1.7;
+      line-height: 1.8;
+      max-width: 650px;
     }
 
     .awards-section {
-      margin-top: 75px;
+      margin-top: 80px;
     }
 
     .awards-section-header {
@@ -45,12 +47,13 @@
 
     .awards-section-header h2 {
       font-size: clamp(28px, 4vw, 42px);
+      letter-spacing: -1.5px;
       margin: 10px 0 0;
     }
 
     .section-description {
       color: #777;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .award-card {
@@ -61,14 +64,15 @@
     .featured-award {
       display: grid;
       grid-template-columns: 1.1fr 1fr;
-      min-height: 380px;
+      min-height: 390px;
+      overflow: hidden;
     }
 
     .award-image {
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #f3f3f3;
+      background: #f1f1f1;
       min-height: 320px;
       overflow: hidden;
     }
@@ -82,7 +86,7 @@
     }
 
     .award-info {
-      padding: 40px;
+      padding: 42px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -91,7 +95,7 @@
     .award-label {
       color: #777;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 3px;
       text-transform: uppercase;
     }
@@ -99,6 +103,7 @@
     .award-info h2 {
       font-size: clamp(28px, 4vw, 46px);
       line-height: 1.1;
+      letter-spacing: -1.5px;
       margin: 18px 0;
     }
 
@@ -106,21 +111,21 @@
       color: #666;
       line-height: 1.8;
       font-size: 15px;
-      margin: 8px 0;
+      margin: 7px 0;
     }
 
     .award-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 20px;
+      gap: 9px;
+      margin-top: 22px;
     }
 
     .award-meta span {
       border: 1px solid #ddd;
-      padding: 9px 13px;
-      font-size: 12px;
-      font-weight: 700;
+      padding: 9px 12px;
+      font-size: 11px;
+      font-weight: 800;
       letter-spacing: 1px;
     }
 
@@ -136,7 +141,13 @@
       background: #fff;
       display: flex;
       flex-direction: column;
-      min-height: 220px;
+      min-height: 245px;
+      transition: border-color .2s, transform .2s;
+    }
+
+    .result-card:hover {
+      border-color: #999;
+      transform: translateY(-3px);
     }
 
     .result-top {
@@ -149,49 +160,64 @@
 
     .result-team {
       color: #777;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.7px;
       text-transform: uppercase;
     }
 
     .result-stage {
-      font-size: 11px;
-      color: #777;
+      font-size: 10px;
+      color: #555;
       border: 1px solid #ddd;
       padding: 7px 10px;
       white-space: nowrap;
+      font-weight: 700;
     }
 
     .result-card h3 {
       font-size: 25px;
+      letter-spacing: -.5px;
       margin: 0 0 12px;
     }
 
     .result-score {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -1px;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
       margin-bottom: 10px;
+    }
+
+    .result-status {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      border: 1px solid #222;
+      padding: 7px 10px;
+      margin-bottom: 12px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
     }
 
     .result-card p {
       color: #777;
-      line-height: 1.6;
+      line-height: 1.7;
       font-size: 14px;
       margin: 0;
     }
 
     .result-link {
       margin-top: auto;
-      padding-top: 22px;
+      padding-top: 24px;
     }
 
     .result-link a {
       color: #111;
       text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 800;
       letter-spacing: 1px;
       text-transform: uppercase;
     }
@@ -201,8 +227,8 @@
     }
 
     .awards-note {
-      margin-top: 55px;
-      padding: 28px;
+      margin-top: 60px;
+      padding: 30px;
       background: #f4f4f4;
       border-left: 3px solid #111;
     }
@@ -214,7 +240,7 @@
 
     .awards-note p {
       color: #666;
-      line-height: 1.7;
+      line-height: 1.8;
       margin: 0;
       font-size: 14px;
     }
@@ -229,21 +255,25 @@
       }
 
       .award-info {
-        padding: 28px;
+        padding: 30px;
       }
     }
 
     @media (max-width: 600px) {
       .awards-page {
-        padding: 55px 0;
+        padding: 55px 0 75px;
       }
 
       .awards-intro {
         margin-bottom: 45px;
       }
 
+      .awards-intro h1 {
+        letter-spacing: -2px;
+      }
+
       .awards-section {
-        margin-top: 55px;
+        margin-top: 60px;
       }
 
       .results-grid {
@@ -251,7 +281,7 @@
       }
 
       .result-card {
-        min-height: 200px;
+        min-height: 220px;
         padding: 23px;
       }
 
@@ -261,7 +291,7 @@
       }
 
       .award-info {
-        padding: 22px;
+        padding: 24px;
       }
 
       .award-image {
@@ -269,7 +299,7 @@
       }
 
       .awards-note {
-        padding: 22px;
+        padding: 23px;
       }
     }
   </style>
@@ -306,11 +336,11 @@
     <div class="container">
 
       <section class="awards-intro">
-        <div class="section-label">TROPHY ROOM</div>
-        <h1>Наши достижения</h1>
+        <div class="section-label">ACHIEVEMENTS</div>
+        <h1>История достижений</h1>
         <p>
-          Победы, турнирные результаты и важные этапы
-          соревновательной истории Vanguard Esports.
+          Результаты, важные победы и достижения составов
+          Vanguard Esports. Каждый результат — часть истории организации.
         </p>
       </section>
 
@@ -318,9 +348,9 @@
         <div class="awards-section-header">
           <div>
             <div class="section-label">CHAMPIONS</div>
-            <h2>Трофеи</h2>
+            <h2>Главный трофей</h2>
           </div>
-          <div class="section-description">Подтверждённые титулы организации</div>
+          <div class="section-description">Подтверждённые чемпионские титулы</div>
         </div>
 
         <article class="award-card featured-award">
@@ -335,18 +365,18 @@
             <h2>TET EPL — чемпионы</h2>
             <p>
               1 ноября 2026 года Vanguard Main занял первое
-              место в турнире TET EPL.
+              место и стал чемпионом TET EPL.
             </p>
             <p>
               В соревновании приняли участие 8 команд.
-              Vanguard Main завершил турнир на первой позиции
-              и завоевал чемпионский титул.
+              Этот результат стал первым подтверждённым
+              чемпионским титулом организации.
             </p>
 
             <div class="award-meta">
               <span>1 МЕСТО</span>
               <span>8 КОМАНД</span>
-              <span>1 НОЯБРЯ 2026</span>
+              <span>01.11.2026</span>
             </div>
           </div>
         </article>
@@ -355,24 +385,40 @@
       <section class="awards-section">
         <div class="awards-section-header">
           <div>
-            <div class="section-label">TOURNAMENT HISTORY</div>
-            <h2>Турнирные результаты</h2>
+            <div class="section-label">2026 SEASON</div>
+            <h2>Результаты составов</h2>
           </div>
-          <div class="section-description">Официальные выступления составов</div>
+          <div class="section-description">Подтверждённые выступления</div>
         </div>
 
         <div class="results-grid">
 
           <article class="result-card">
             <div class="result-top">
+              <span class="result-team">Vanguard Academy</span>
+              <span class="result-stage">ФИНАЛ</span>
+            </div>
+            <h3>EGX LEAGUE</h3>
+            <div class="result-status">Выход в финал</div>
+            <p>
+              После технической победы над NightSpire
+              в полуфинале Vanguard Academy вышел в финал.
+            </p>
+            <div class="result-link">
+              <a href="matches.html">Матчи команды →</a>
+            </div>
+          </article>
+
+          <article class="result-card">
+            <div class="result-top">
               <span class="result-team">Vanguard United</span>
-              <span class="result-stage">1/4 ФИНАЛА</span>
+              <span class="result-stage">1/2 ФИНАЛА</span>
             </div>
             <h3>EGX LEAGUE</h3>
             <div class="result-score">2 : 1</div>
             <p>
-              Победа над ONYX. Vanguard United прошёл
-              в полуфинал турнира.
+              Победа над ONYX в четвертьфинале.
+              Vanguard United прошёл в полуфинал.
             </p>
             <div class="result-link">
               <a href="matches.html">Матчи команды →</a>
@@ -387,9 +433,8 @@
             <h3>NLK League</h3>
             <div class="result-score">0 : 2</div>
             <p>
-              Выход в четвертьфинал после победы над
-              FGS Academy в 1/8 финала. Поражение от Veil Team
-              в четвертьфинале.
+              Победа над FGS Academy в 1/8 финала.
+              В четвертьфинале команда уступила Veil Team.
             </p>
             <div class="result-link">
               <a href="matches.html">Матчи команды →</a>
@@ -418,11 +463,11 @@
       <div class="awards-note">
         <h3>Принцип учёта достижений</h3>
         <p>
-          На этой странице отображаются подтверждённые результаты
-          официальных турниров. Победы, выходы в следующие стадии
-          и чемпионские титулы указываются отдельно. Технические
-          результаты и турниры, в которых команда не сыграла,
-          не считаются отдельными победами или поражениями.
+          Здесь отображаются подтверждённые результаты официальных
+          выступлений Vanguard Esports. Технические победы указываются
+          отдельно и не приравниваются к сыгранным матчам.
+          Результаты незавершённых выступлений не публикуются
+          как окончательные.
         </p>
       </div>
 
